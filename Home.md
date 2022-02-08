@@ -1,7 +1,233 @@
 # 简介
-Yuki Hook API 是一个使用 ```Kotlin``` 重构的 Xposed ```API```。
+Yuki Hook API 是一个使用 ```Kotlin``` 重构的 ```Xposed API```。
 # 支持语言
-建议使用 ```Kotlin```，框架同样兼容 ```Java``` 但部分场景可能无法使用。
+建议使用 ```Kotlin```，框架同样兼容 ```Java``` 但部分场景可能无法使用，Wiki 全部的 Demo 和示例代码都将使用 ```Kotlin``` 进行描述。
+# 快速开始
+快速了解 Yuki Hook API 并集成到你的项目中。
+## 集成依赖
+在你的项目 ```build.gradle``` 中添加依赖
+- 示例如下
+```gradle
+allprojects {
+    repositories {
+        google()
+        // ❗作为 Xposed 模块使用务必添加，其它情况可选
+        maven { url "https://dl.bintray.com/kotlin/kotlin-eap" }
+        mavenCentral()
+    }
+}
+```
+在你的 app ```build.gradle``` 中添加 ```plugin```
+- 示例如下
+```gradle
+plugins {
+    // ❗作为 Xposed 模块使用务必添加，其它情况可选
+    id 'com.google.devtools.ksp' version '$ksp_version'
+}
+```
+在你的 app ```build.gradle``` 中添加依赖
+- 示例如下
+```gradle
+dependencies {
+    // 基础依赖
+    implementation 'com.highcapable.yukihookapi:yukihookapi:$version' // 暂未上传 Maven
+    // ❗作为 Xposed 模块使用务必添加，其它情况可选
+    compileOnly 'de.robv.android.xposed:api:82'
+    // ❗作为 Xposed 模块使用务必添加，其它情况可选
+    ksp 'com.highcapable.yukihookapi:yukihookapi-ksp-xposed:$version' // 暂未上传 Maven
+}
+```
+## 作为 Xposed 模块使用
+在你的 ```AndroidManifest.xml``` 中添加基础代码
+- 示例如下
+```xml
+<!-- 设置为 Xposed 模块 -->
+<meta-data
+    android:name="xposedmodule"
+    android:value="true" />
 
+<!-- 设置你的模块描述 -->
+<meta-data
+    android:name="xposeddescription"
+    android:value="填写你的 Xposed 模块描述" />
 
+<!-- 最低 Xposed 版本号 -->
+<meta-data
+    android:name="xposedminversion"
+    // 若你正在使用 LSPosed，建议最低改为 93
+    android:value="93" />
+```
+在你的项目中创建一个 Hook 入口类，继承于 ```YukiHookXposedInitProxy``` 并加入注释 ```InjectYukiHookWithXposed```<br/><br/>
+❗你的入口类需要建立在你的包名的 hook 子包名下，假设你的包名为 ```com.example.demo```，入口类应为 ```com.example.demo.hook.MainHook```
+- 示例如下
+```kotlin
+@InjectYukiHookWithXposed
+class MainHook : YukiHookXposedInitProxy {
 
+    override fun onHook() = YukiHookAPI.encase {
+        // Your code here.
+    }
+}
+```
+然后，你就可以开始编写 Hook 代码了。
+### 一个简单的 Hook 例子
+假设，我们要 Hook ```com.android.browser``` 中的 ```onCreate``` 方法并弹出一个对话框<br/><br/>
+在 ```encase``` 方法体中添加代码
+- 示例如下
+```kotlin
+loadApp(name = "com.android.browser") {
+    ActivityClass.hook { 
+        injectMember { 
+            method { 
+                name = "onCreate"
+                param(BundleClass)
+                returnType = UnitType
+            }
+            afterHook {
+                AlertDialog.Builder(instance())
+                    .setTitle("Hooked")
+                    .setMessage("I am hook!")
+                    .setPositiveButton("OK", null)
+                    .show()
+            }
+        }
+    }
+}
+```
+至此，```onCreate``` 方法将被成功 Hook 并在 ```com.android.browser``` 中的每个 ```Activity``` 启动时弹出此对话框。<br/><br/>
+那么，我想继续 Hook ```onStart``` 方法要怎么做呢<br/><br/>
+在刚刚的代码中，继续插入一个 ```injectMember``` 方法体即可
+- 示例如下
+```kotlin
+loadApp(name = "com.android.browser") {
+    ActivityClass.hook { 
+        injectMember { 
+            method { 
+                name = "onCreate"
+                param(BundleClass)
+                returnType = UnitType
+            }
+            afterHook {
+                AlertDialog.Builder(instance())
+                    .setTitle("Hooked")
+                    .setMessage("I am hook!")
+                    .setPositiveButton("OK", null)
+                    .show()
+            }
+        }
+        injectMember { 
+            method { 
+                name = "onStart"
+                returnType = UnitType
+            }
+            afterHook {
+                // Your function here.
+            }
+        }
+    }
+}
+```
+对于当前项目下没有的 ```Class```，你可以使用 ```stub``` 方式或 ```findClass``` 方法来得到需要 Hook 的类<br/><br/>
+比如，我要得到 ```com.example.demo.TestClass```
+- 示例如下
+```kotlin
+findClass(name = "com.example.demo.TestClass").hook {
+    injectMember {
+        // Your code here.
+    }
+}
+```
+若 ```com.example.demo``` 是你要 Hook 的 APP，那么写法可以更简单
+- 示例如下
+```kotlin
+findClass(name = "$packageName.TestClass").hook {
+    injectMember {
+        // Your code here.
+    }
+}
+```
+### 异常处理
+你可以处理 Hook 过程发生的异常
+- 示例如下
+```kotlin
+injectMember {
+    // Your code here.
+}.failures {
+    // 处理 Hook 开始时的异常
+    onHookingFailure {}
+    // 处理 Hook 过程中的异常
+    onConductFailure { param, throwable -> }
+    // 处理全部异常
+    onAllFailure {}
+}
+```
+你还可以处理查找方法时的异常
+- 示例如下
+```kotlin
+method {
+    // Your code here.
+}.onNoSuchMethod {
+    // Your code here.
+}
+```
+### 扩展用法
+如果你的模块需要同时处理多个 APP 的 Hook 事件，你可以使用 ```loadApp``` 方法体来区分你要 Hook 的 APP
+- 示例如下
+```kotlin
+loadApp(name = "com.android.browser") {
+    // Your code here.
+}
+loadApp(name = "com.android.phone") {
+    // Your code here.
+}
+```
+### 写法优化
+为了使代码更加简洁，你可以删去 ```YukiHookAPI``` 的名称，将你的 ```onHook``` 入口写作 ```lambda``` 形式
+- 示例如下
+```kotlin
+override fun onHook() = encase {
+    // Your code here.
+}
+```
+### 判断自身激活状态
+你可以使用 ```YukiHookModuleStatus.isActive``` 方法直接在模块中判断自身是否被激活
+- 示例如下
+```kotlin
+if(YukiHookModuleStatus.isActive()) {
+    // Your code here.
+}
+```
+在太极中的模块无法使用标准方法检测激活状态，此时你可以在 ```Activity``` 中使用 ```isTaichiModuleActive``` 判断自身是否被激活
+- 示例如下
+```kotlin
+if(isTaichiModuleActive) {
+    // Your code here.
+}
+```
+至此，你就完成了对 Yuki Hook API 方法的基本使用和认识。
+## 作为 Hook API 使用
+### 集成方式
+创建你的自定义 ```Application```<br/><br/>
+此处使用第三方 Hook 框架 [Pine](https://github.com/canyie/pine) 举例<br/><br/>
+❗无论任何第三方 Hook 框架，你都需要加入其对接的 Xposed 支持依赖，对于 ```Pine``` 请加入 ```top.canyie.pine:xposed``` 依赖<br/><br/>
+❗若目标 Hook 框架没有集成 Xposed API 你需要自行实现并对接 ```XposedBridge```<br/><br/>
+最后在 ```attachBaseContext``` 中添加 ```YukiHookAPI.encase``` 方法
+- 示例如下
+```kotlin
+override fun attachBaseContext(base: Context?) {
+    // 装载 Pine
+    PineConfig.debug = true
+    PineConfig.debuggable = BuildConfig.DEBUG
+    // 装载 Yuki Hook API
+    YukiHookAPI.encase(base) {
+        // Your code here.
+    }
+    super.attachBaseContext(base)
+}
+```
+然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致。
+### 使用限制
+由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效<br/>
+~~``YukiHookModuleStatus``~~ ~~``YukiHookModulePrefs``~~
+# 写在最后
+至此，你应当已经基本掌握 Yuki Hook API 的使用方式，你可以继续向下查看其它页面，了解具体的使用方法。
