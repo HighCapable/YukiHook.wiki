@@ -54,7 +54,7 @@ dependencies {
 <!-- 最低 Xposed 版本号 -->
 <meta-data
     android:name="xposedminversion"
-    // 若你正在使用 LSPosed，建议最低改为 93
+    // 若你正在使用 LSPosed，建议最低为 93
     android:value="93" />
 ```
 在你的项目中创建一个 Hook 入口类，继承于 ```YukiHookXposedInitProxy``` 并加入注释 ```InjectYukiHookWithXposed```<br/><br/>
