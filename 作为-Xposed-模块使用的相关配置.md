@@ -7,6 +7,7 @@
 annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePackageName: String)
 ```
 ```InjectYukiHookWithXposed``` 注释是一个标记模块 Hook 入口的重要注释。<br/><br/>
+❗```InjectYukiHookWithXposed``` 注释的 ```Class``` 必须实现 ```YukiHookXposedInitProxy``` 接口。<br/><br/>
 ❗在你当前项目中的所有 ```Class``` 标记中<b>只能存在一次</b>，若<b>存在多个声明自动处理程序<u>会在编译时抛出异常</u></b>，你可以自定义其相关参数。
 ### sourcePath 参数
 ```sourcePath``` 参数决定了自动处理程序自动查找并匹配你当前项目路径的重要标识，此参数的内容为相对路径匹配，默认参数为 ```src/main``` 。<br/><br/>
@@ -32,3 +33,13 @@ annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePack
 ```kotlin
 @InjectYukiHookWithXposed(modulePackageName = BuildConfig.APPLICATION_ID)
 ```
+## YukiHookXposedInitProxy 接口
+```kotlin
+interface YukiHookXposedInitProxy {
+
+    fun onHook()
+}
+```
+```YukiHookXposedInitProxy``` 接口为你的 ```HookEntryClass``` 必须实现的接口，这是你的模块开始 Hook 的起点。<br/><br/>
+当你的模块被 Xposed 装载后，```onHook``` 方法将会被回调，你需要在此方法中实现对 ```YukiHookAPI``` 的基本配置。<br/><br/>
+详情请参考 [基本配置](https://) 以及 [API 文档](https://)。
