@@ -72,7 +72,7 @@ class MainHook : YukiHookXposedInitProxy {
 }
 ```
 然后，你就可以开始编写 Hook 代码了。<br/><br/>
-有关作为 Xposed 模块使用的详细配置，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Xposed-%E6%A8%A1%E5%9D%97%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)。
+有关作为 Xposed 模块使用的详细配置，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Xposed-%E6%A8%A1%E5%9D%97%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)继续阅读。
 ### 一个简单的 Hook 例子
 假设，我们要 Hook ```com.android.browser``` 中的 ```onCreate``` 方法并弹出一个对话框<br/><br/>
 在 ```encase``` 方法体中添加代码
@@ -230,7 +230,7 @@ override fun attachBaseContext(base: Context?) {
 ```
 然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE#%E4%BD%9C%E4%B8%BA-hook-api-%E4%BD%BF%E7%94%A8%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)查看异同点和注意事项。<br/><br/>
 你无需再使用 ```loadApp``` 进行包装，可直接开始编写你的 Hook 代码。<br/><br/>
-有关 API 相关的详细用法，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)。
+有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ### 使用限制
 由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效<br/>
 ~~``YukiHookModuleStatus``~~ ~~``YukiHookModulePrefs``~~
