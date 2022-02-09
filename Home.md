@@ -207,7 +207,7 @@ if(isTaichiModuleActive) {
     // Your code here.
 }
 ```
-至此，你就完成了对 Yuki Hook API 方法的基本使用和认识。
+至此，你就完成了对 Yuki Hook API 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)。
 ## 作为 Hook API 使用
 ### 集成方式
 创建你的自定义 ```Application```<br/><br/>
@@ -229,7 +229,8 @@ override fun attachBaseContext(base: Context?) {
 }
 ```
 然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致。<br/><br/>
-你无需再使用 ```loadApp``` 进行包装，可直接开始编写你的 Hook 代码。
+你无需再使用 ```loadApp``` 进行包装，可直接开始编写你的 Hook 代码。<br/><br/>
+有关 API 相关的详细用法，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)。
 ### 使用限制
 由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效<br/>
 ~~``YukiHookModuleStatus``~~ ~~``YukiHookModulePrefs``~~
