@@ -41,5 +41,6 @@ interface YukiHookXposedInitProxy {
 }
 ```
 ```YukiHookXposedInitProxy``` 接口为你的 ```HookEntryClass``` 必须实现的接口，这是你的模块开始 Hook 的起点。<br/><br/>
-当你的模块被 Xposed 装载后，```onHook``` 方法将会被回调，你需要在此方法中实现对 ```YukiHookAPI``` 的基本配置。<br/><br/>
-详情请参考 [基本配置](https://) 以及 [API 文档](https://)。
+当你的模块被 Xposed 装载后，```onHook``` 方法将会被回调，你需要在此方法中开始使用 ```YukiHookAPI```。<br/><br/>
+调用流程为 ```_YukiHookXposedInit.handleLoadPackage``` -> ```HookEntryClass.onHook``` -> ```YukiHookAPI.onXposedLoaded```<br/><br/>
+详情请参考 [API 基本配置](https://github.com/fankes/YukiHookAPI/wiki/API-%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE) 以及 [API 文档](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)。
