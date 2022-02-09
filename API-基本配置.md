@@ -124,6 +124,15 @@ class FirstHooker : YukiBaseHooker() {
 ```kotlin
 class HookEntryClass : YukiHookXposedInitProxy {
 
+    override fun onHook() = 
+        YukiHookAPI.encase(FirstHooker(), SecondHooker(), ThirdHooker() ...)
+}
+```
+当然，我们同样可以对其进行简写。
+- 示例如下
+```kotlin
+class HookEntryClass : YukiHookXposedInitProxy {
+
     override fun onHook() = encase(FirstHooker(), SecondHooker(), ThirdHooker() ...)
 }
 ```
