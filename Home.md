@@ -207,7 +207,7 @@ if(isTaichiModuleActive) {
     // Your code here.
 }
 ```
-至此，你就完成了对 Yuki Hook API 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)。
+至此，你就完成了对 Yuki Hook API 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ## 作为 Hook API 使用
 ### 集成方式
 创建你的自定义 ```Application```<br/><br/>
