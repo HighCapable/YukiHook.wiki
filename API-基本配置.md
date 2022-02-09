@@ -10,13 +10,15 @@ fun configs(initiate: Configs.() -> Unit)
 ```kotlin
 class HookEntryClass : YukiHookXposedInitProxy {
 
-    override fun onHook() =
+    override fun onHook() {
         YukiHookAPI.configs {
 
             debugTag = "YukiHookAPI"
 
             isDebug = true
         }
+        // Your another code here.
+    }
 }
 ```
 你也可以不通过 ```configs``` 方法，直接进行配置。
@@ -27,6 +29,7 @@ class HookEntryClass : YukiHookXposedInitProxy {
     override fun onHook() {
         YukiHookAPI.Configs.debugTag = "YukiHookAPI"
         YukiHookAPI.Configs.isDebug = true
+        // Your another code here.
     }
 }
 ```
