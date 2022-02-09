@@ -1,6 +1,6 @@
 # 功能配置
 无论是[作为 Xposed 模块使用](https://github.com/fankes/YukiHookAPI/wiki#%E4%BD%9C%E4%B8%BA-xposed-%E6%A8%A1%E5%9D%97%E4%BD%BF%E7%94%A8)还是[作为 Hook API 使用](https://github.com/fankes/YukiHookAPI/wiki#%E4%BD%9C%E4%B8%BA-hook-api-%E4%BD%BF%E7%94%A8)，你都可以在 API 装载之前或装载过程中对 ```YukiHookAPI``` 进行配置。
-## configs 方法ecwecfwcweewd
+## configs 方法
 ```kotlin
 fun configs(initiate: Configs.() -> Unit)
 ```
