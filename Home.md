@@ -228,7 +228,7 @@ override fun attachBaseContext(base: Context?) {
     super.attachBaseContext(base)
 }
 ```
-然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致。<br/><br/>
+然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE#%E4%BD%9C%E4%B8%BA-hook-api-%E4%BD%BF%E7%94%A8%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)查看异同点和注意事项。<br/><br/>
 你无需再使用 ```loadApp``` 进行包装，可直接开始编写你的 Hook 代码。<br/><br/>
 有关 API 相关的详细用法，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)。
 ### 使用限制
