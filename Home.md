@@ -7,7 +7,7 @@ Yuki Hook API 完全采用 ```Kotlin Lambda``` 语法构建，抛弃原始不太
 # 快速开始
 快速了解 Yuki Hook API 并集成到你的项目中。
 ## 集成依赖
-在你的项目 ```build.gradle``` 中添加依赖
+在你的项目 ```build.gradle``` 中添加依赖。
 - 示例如下
 ```gradle
 allprojects {
@@ -19,7 +19,7 @@ allprojects {
     }
 }
 ```
-在你的 app ```build.gradle``` 中添加 ```plugin```
+在你的 app ```build.gradle``` 中添加 ```plugin```。
 - 示例如下
 ```gradle
 plugins {
@@ -27,7 +27,7 @@ plugins {
     id 'com.google.devtools.ksp' version '$ksp_version'
 }
 ```
-在你的 app ```build.gradle``` 中添加依赖
+在你的 app ```build.gradle``` 中添加依赖。
 - 示例如下
 ```gradle
 dependencies {
@@ -40,7 +40,7 @@ dependencies {
 }
 ```
 ## 作为 Xposed 模块使用
-在你的 ```AndroidManifest.xml``` 中添加基础代码
+在你的 ```AndroidManifest.xml``` 中添加基础代码。
 - 示例如下
 ```xml
 <!-- 设置为 Xposed 模块 -->
@@ -59,8 +59,8 @@ dependencies {
     // 若你正在使用 LSPosed，建议最低为 93
     android:value="93" />
 ```
-在你的项目中创建一个 Hook 入口类，继承于 ```YukiHookXposedInitProxy``` 并加入注释 ```InjectYukiHookWithXposed```<br/><br/>
-❗你的入口类需要建立在你的包名的 hook 子包名下，假设你的包名为 ```com.example.demo```，入口类应为 ```com.example.demo.hook.MainHook```
+在你的项目中创建一个 Hook 入口类，继承于 ```YukiHookXposedInitProxy``` 并加入注释 ```InjectYukiHookWithXposed```。<br/><br/>
+❗你的入口类需要建立在你的包名的 hook 子包名下，假设你的包名为 ```com.example.demo```，入口类应为 ```com.example.demo.hook.MainHook```。
 - 示例如下
 ```kotlin
 @InjectYukiHookWithXposed
@@ -74,8 +74,8 @@ class MainHook : YukiHookXposedInitProxy {
 然后，你就可以开始编写 Hook 代码了。<br/><br/>
 有关作为 Xposed 模块使用的详细配置，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Xposed-%E6%A8%A1%E5%9D%97%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)继续阅读。
 ### 一个简单的 Hook 例子
-假设，我们要 Hook ```com.android.browser``` 中的 ```onCreate``` 方法并弹出一个对话框<br/><br/>
-在 ```encase``` 方法体中添加代码
+假设，我们要 Hook ```com.android.browser``` 中的 ```onCreate``` 方法并弹出一个对话框。<br/><br/>
+在 ```encase``` 方法体中添加代码。
 - 示例如下
 ```kotlin
 loadApp(name = "com.android.browser") {
@@ -98,8 +98,8 @@ loadApp(name = "com.android.browser") {
 }
 ```
 至此，```onCreate``` 方法将被成功 Hook 并在 ```com.android.browser``` 中的每个 ```Activity``` 启动时弹出此对话框。<br/><br/>
-那么，我想继续 Hook ```onStart``` 方法要怎么做呢<br/><br/>
-在刚刚的代码中，继续插入一个 ```injectMember``` 方法体即可
+那么，我想继续 Hook ```onStart``` 方法要怎么做呢？<br/><br/>
+在刚刚的代码中，继续插入一个 ```injectMember``` 方法体即可。
 - 示例如下
 ```kotlin
 loadApp(name = "com.android.browser") {
@@ -130,8 +130,8 @@ loadApp(name = "com.android.browser") {
     }
 }
 ```
-对于当前项目下没有的 ```Class```，你可以使用 ```stub``` 方式或 ```findClass``` 方法来得到需要 Hook 的类<br/><br/>
-比如，我要得到 ```com.example.demo.TestClass```
+对于当前项目下没有的 ```Class```，你可以使用 ```stub``` 方式或 ```findClass``` 方法来得到需要 Hook 的类。<br/><br/>
+比如，我要得到 ```com.example.demo.TestClass```。
 - 示例如下
 ```kotlin
 findClass(name = "com.example.demo.TestClass").hook {
@@ -140,7 +140,7 @@ findClass(name = "com.example.demo.TestClass").hook {
     }
 }
 ```
-若 ```com.example.demo``` 是你要 Hook 的 APP，那么写法可以更简单
+若 ```com.example.demo``` 是你要 Hook 的 APP，那么写法可以更简单。
 - 示例如下
 ```kotlin
 findClass(name = "$packageName.TestClass").hook {
@@ -150,7 +150,7 @@ findClass(name = "$packageName.TestClass").hook {
 }
 ```
 ### 异常处理
-你可以处理 Hook 过程发生的异常
+你可以处理 Hook 过程发生的异常。
 - 示例如下
 ```kotlin
 injectMember {
@@ -164,7 +164,7 @@ injectMember {
     onAllFailure {}
 }
 ```
-你还可以处理查找方法时的异常
+你还可以处理查找方法时的异常。
 - 示例如下
 ```kotlin
 method {
@@ -174,7 +174,7 @@ method {
 }
 ```
 ### 扩展用法
-如果你的模块需要同时处理多个 APP 的 Hook 事件，你可以使用 ```loadApp``` 方法体来区分你要 Hook 的 APP
+如果你的模块需要同时处理多个 APP 的 Hook 事件，你可以使用 ```loadApp``` 方法体来区分你要 Hook 的 APP。
 - 示例如下
 ```kotlin
 loadApp(name = "com.android.browser") {
@@ -185,7 +185,7 @@ loadApp(name = "com.android.phone") {
 }
 ```
 ### 写法优化
-为了使代码更加简洁，你可以删去 ```YukiHookAPI``` 的名称，将你的 ```onHook``` 入口写作 ```lambda``` 形式
+为了使代码更加简洁，你可以删去 ```YukiHookAPI``` 的名称，将你的 ```onHook``` 入口写作 ```lambda``` 形式。
 - 示例如下
 ```kotlin
 override fun onHook() = encase {
@@ -193,14 +193,14 @@ override fun onHook() = encase {
 }
 ```
 ### 判断自身激活状态
-你可以使用 ```YukiHookModuleStatus.isActive``` 方法直接在模块中判断自身是否被激活
+你可以使用 ```YukiHookModuleStatus.isActive``` 方法直接在模块中判断自身是否被激活。
 - 示例如下
 ```kotlin
 if(YukiHookModuleStatus.isActive()) {
     // Your code here.
 }
 ```
-在太极中的模块无法使用标准方法检测激活状态，此时你可以在 ```Activity``` 中使用 ```isTaichiModuleActive``` 判断自身是否被激活
+在太极中的模块无法使用标准方法检测激活状态，此时你可以在 ```Activity``` 中使用 ```isTaichiModuleActive``` 判断自身是否被激活。
 - 示例如下
 ```kotlin
 if(isTaichiModuleActive) {
@@ -210,11 +210,11 @@ if(isTaichiModuleActive) {
 至此，你就完成了对 Yuki Hook API 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ## 作为 Hook API 使用
 ### 集成方式
-创建你的自定义 ```Application```<br/><br/>
-此处使用第三方 Hook 框架 [Pine](https://github.com/canyie/pine) 举例<br/><br/>
-❗无论任何第三方 Hook 框架，你都需要加入其对接的 Xposed 支持依赖，对于 ```Pine``` 请加入 ```top.canyie.pine:xposed``` 依赖<br/><br/>
-❗若目标 Hook 框架没有集成 Xposed API 你需要自行实现并对接 ```XposedBridge```<br/><br/>
-最后在 ```attachBaseContext``` 中添加 ```YukiHookAPI.encase``` 方法
+创建你的自定义 ```Application```。<br/><br/>
+此处使用第三方 Hook 框架 [Pine](https://github.com/canyie/pine) 举例。<br/><br/>
+❗无论任何第三方 Hook 框架，你都需要加入其对接的 Xposed 支持依赖，对于 ```Pine``` 请加入 ```top.canyie.pine:xposed``` 依赖。<br/><br/>
+❗若目标 Hook 框架没有集成 Xposed API 你需要自行实现并对接 ```XposedBridge```。<br/><br/>
+最后在 ```attachBaseContext``` 中添加 ```YukiHookAPI.encase``` 方法。
 - 示例如下
 ```kotlin
 override fun attachBaseContext(base: Context?) {
@@ -232,7 +232,7 @@ override fun attachBaseContext(base: Context?) {
 你无需再使用 ```loadApp``` 进行包装，可直接开始编写你的 Hook 代码。<br/><br/>
 有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ### 使用限制
-由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效<br/>
+由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效。<br/>
 ~~``YukiHookModuleStatus``~~ ~~``YukiHookModulePrefs``~~
 # 写在最后
 至此，你应当已经基本掌握 Yuki Hook API 的使用方式，你可以继续向下查看其它页面，了解具体的使用方法。
