@@ -71,7 +71,8 @@ class MainHook : YukiHookXposedInitProxy {
     }
 }
 ```
-然后，你就可以开始编写 Hook 代码了。
+然后，你就可以开始编写 Hook 代码了。<br/><br/>
+有关作为 Xposed 模块使用的详细配置，你可以[点击这里继续阅读](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Xposed-%E6%A8%A1%E5%9D%97%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)。
 ### 一个简单的 Hook 例子
 假设，我们要 Hook ```com.android.browser``` 中的 ```onCreate``` 方法并弹出一个对话框<br/><br/>
 在 ```encase``` 方法体中添加代码
