@@ -33,6 +33,11 @@ annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePack
 ```kotlin
 @InjectYukiHookWithXposed(modulePackageName = BuildConfig.APPLICATION_ID)
 ```
+❗只要你自定义了 ```modulePackageName``` 的参数，你就会在编译时收到警告。
+- 示例如下
+```
+You set the customize module package name to "com.example.demo",please check for yourself if it is correct
+```
 ## YukiHookXposedInitProxy 接口
 ```kotlin
 interface YukiHookXposedInitProxy {
