@@ -3,7 +3,7 @@ Yuki Hook API 是一个使用 ```Kotlin``` 重构的 ```Xposed API```。
 # 用途
 Yuki Hook API 完全采用 ```Kotlin Lambda``` 语法构建，抛弃原始不太友好的 ```XposedHelper```，你可以使用它来轻松创建 Xposed 模块以及轻松实现自定义 Hook API。
 # 支持语言
-建议使用 ```Kotlin```，框架同样兼容 ```Java``` 但部分场景可能无法使用，Wiki 全部的 Demo 和示例代码都将使用 ```Kotlin``` 进行描述。
+建议使用 ```Kotlin```，框架部分代码构成同样兼容 ```Java``` 但基础 Hook 场景的实现可能完全无法使用，Wiki 全部的 Demo 和示例代码都将使用 ```Kotlin``` 进行描述，如果你完全不会使用 ```Kotlin``` 那你将有可能无法使用 Yuki Hook API。
 # 快速开始
 快速了解 Yuki Hook API 并集成到你的项目中。
 ## 集成依赖
