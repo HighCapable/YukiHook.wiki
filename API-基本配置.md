@@ -24,8 +24,8 @@ YukiHookAPI.Configs.isDebug = true
 ### debugTag 参数
 ```debugTag``` 参数为模块在调用 ```logger``` 时打印的日志 ```TAG``` 名称，你可以方便地进行自定义，并可以在 ```Logcat``` 和 ```XposedBridge.log``` 中找到它们。
 ### isDebug 参数
-```isDebug``` 参数默认为开启状态，开启后模块将会向控制台打印详细的 Hook 日志，关闭后仅会打印 ```E``` 级别的日志。
-# 创建 Hooker
+```isDebug``` 参数默认为开启状态，开启后模块将会向 ```Logcat``` 和 ```XposedBridge.log``` 打印详细的 Hook 日志，关闭后仅会打印 ```E``` 级别的日志。
+# Hooker 配置
 一个 Xposed 模块或 Hook API 最重要的地方就是 Hooker 的创建与使用，```YukiHookAPI``` 提供了两种使用方法。
 ## 通过 Lambda 创建
 这种方案是最简单的，如果你的模块功能不多，代码数量不大，不需要进行分类处理，推荐使用这种方式进行创建。
@@ -50,7 +50,7 @@ encase {
 ```
 在 ```encase``` 方法中进行你的 Hook 操作。
 ## 通过自定义 Hooker 创建
-这种方案更加适用于大型项目，需要对 Hooker 进行分类或 Hook 的对象进行分类。
+这种方案更加适用于大型项目，例如需要对 Hooker 进行分类或对 Hook 的作用对象进行分类。
 ### encase 方法
 ```kotlin
 fun encase(vararg hooker: YukiBaseHooker)
@@ -73,12 +73,12 @@ class CustomHooker : YukiBaseHooker() {
 class CustomHooker : YukiBaseHooker() {
 
     override fun onHook() {
-        loadApp(name = "com.example.demo") {
+        loadApp(name = "com.example.demo1") {
             findClass(name = "$packageName.DemoClass").hook { 
                 // Your code here.
             }
         }
-        loadApp(name = "com.custom.demo") {
+        loadApp(name = "com.example.demo2") {
             findClass(name = "$packageName.CustomClass").hook { 
                 // Your code here.
             }
@@ -89,6 +89,13 @@ class CustomHooker : YukiBaseHooker() {
 作为子 Hooker 使用，你还可以在外部调用 ```loadApp``` 方法，然后在内部直接开始 Hook。
 - 示例如下
 ```kotlin
+class HookEntryClass : YukiHookXposedInitProxy {
+
+    override fun onHook() = encase {
+        loadApp(name = "com.example.demo", ChildCustomHooker())
+    }
+}
+
 class ChildCustomHooker : YukiBaseHooker() {
 
     override fun onHook() {
@@ -120,3 +127,16 @@ class HookEntryClass : YukiHookXposedInitProxy {
     override fun onHook() = encase(FirstHooker(), SecondHooker(), ThirdHooker() ...)
 }
 ```
+## 作为 Hook API 使用需要注意的地方
+若你作为 Hook API 使用，那么你只需要在入口处对 ```encase``` 方法进行区分。<br/><br/>
+```encase``` 方法对作为 Hook API 使用提供了两个完全一样的方法，但是比前两者仅多出一个参数 ```baseContext```。
+- 方法 1
+```kotlin
+fun encase(baseContext: Context?, initiate: PackageParam.() -> Unit)
+```
+- 方法 2
+```kotlin
+fun encase(baseContext: Context?, vararg hooker: YukiBaseHooker)
+```
+此处的 ```baseContext``` 只需填入你在 ```attachBaseContext``` 处得到的 ```Context``` 即可，其它用法与上述内容完全一致。<br/><br/>
+❗切勿以 Xposed 方式使用 ```encase``` 方法而漏掉 ```baseContext``` 参数，否则你的 Hook 将完全不工作。
