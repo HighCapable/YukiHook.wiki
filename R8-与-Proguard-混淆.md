@@ -5,5 +5,5 @@
 - 在 ```proguard-rules.pro``` 添加如下代码
 ```proguard
 -keep class com.highcapable.yukihookapi.hook.xposed** {*;}
--keep class com.highcapable.yukihookapi.YukiHookAPI {*;}
+-keep class 这里填你的 HookEntryClass 入口类包名_YukiHookXposedInit {*;}
 ```
