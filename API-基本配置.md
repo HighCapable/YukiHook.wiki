@@ -12,9 +12,7 @@ class HookEntryClass : YukiHookXposedInitProxy {
 
     override fun onHook() {
         YukiHookAPI.configs {
-
             debugTag = "YukiHookAPI"
-
             isDebug = true
         }
         // Your another code here.
