@@ -49,13 +49,21 @@ fun encase(initiate: PackageParam.() -> Unit)
 - 示例代码 1
 ```kotlin
 YukiHookAPI.encase {
-    // Your code here.
+    loadApp(name = "com.example.demo") {
+        findClass(name = "$packageName.DemoClass").hook { 
+            // Your code here.
+        }
+    }
 }
 ```
 - 示例代码 2
 ```kotlin
 encase {
-    // Your code here.
+    loadApp(name = "com.example.demo") {
+        findClass(name = "$packageName.DemoClass").hook { 
+            // Your code here.
+        }
+    }
 }
 ```
 在 ```encase``` 方法中进行你的 Hook 操作。
