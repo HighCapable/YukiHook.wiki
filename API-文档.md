@@ -602,3 +602,123 @@ fun putFloat(key: String, value: Float)
 <b>功能描述</b><br/><br/>
 存储 `Float` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
+## ComponentTypeFactory [kt]
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是一个预置 Hook 类型的常量类，主要为 `Android` 相关组件的 `Class` 内容，跟随版本更新会逐一进行增加。
+## ViewTypeFactory [kt]
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是一个预置 Hook 类型的常量类，主要为 `Android` 相关 `Widget` 的 `Class` 内容，跟随版本更新会逐一进行增加。
+## VariableTypeFactory [kt]
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是一个预置 Hook 类型的常量类，主要为 `Java` 相关基本变量类型的 `Class` 内容，跟随版本更新会逐一进行增加。
+## LoggerFactory [kt]
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是 `YukiHookAPI` 的日志封装类，可实现同时向 `Logcat` 和 `XposedBridge.log` 打印日志的功能。
+### loggerD [method]
+```kotlin
+fun loggerD(tag: String, msg: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+向 `Logcat` 和 `XposedBridge` 打印日志，级别 `D`。<br/><br/>
+`tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
+### loggerI [method]
+```kotlin
+fun loggerI(tag: String, msg: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+向 `Logcat` 和 `XposedBridge` 打印日志，级别 `I`。<br/><br/>
+`tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
+### loggerW [method]
+```kotlin
+fun loggerW(tag: String, msg: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+向 `Logcat` 和 `XposedBridge` 打印日志，级别 `W`。<br/><br/>
+`tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
+### loggerE [method]
+```kotlin
+fun loggerE(tag: String, msg: String, e: Throwable?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+向 `Logcat` 和 `XposedBridge` 打印日志，级别 `E`，可携带 `e` 异常信息，将打印异常堆栈。<br/><br/>
+`tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
+## ReflectionFactory [kt]
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是自定义 `Member` 和 `Class` 相关功能的查找匹配以及 `invoke` 的封装类。
+- 完善中
+## YukiHookFactory [kt]
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是 `YukiHookAPI` 相关 `lambda` 方法的封装类以及部分 API 用法。
+- 完善中
+## YukiBaseHooker [class]
+```kotlin
+abstract class YukiBaseHooker : PackageParam()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`YukiHookAPI` 的子类 Hooker 实现。
+### onHook [method]
+```kotlin
+fun onHook()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+子类 Hook 开始。
+## YukiHookCreater [class]
+```kotlin
+class YukiHookCreater(private val packageParam: PackageParam, private val hookClass: HookClass)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`YukiHookAPI` 核心 Hook 实现类。
+- 完善中
+## MethodFinder [class]
+```kotlin
+class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 查找类。
+- 完善中
+## ConstructorFinder [class]
+```kotlin
+class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 查找类。
+- 完善中
+## FieldFinder [class]
+```kotlin
+class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 查找类。
+- 完善中
