@@ -443,3 +443,35 @@ fun setFalse()
 <b>功能描述</b><br/><br/>
 设置方法参数的实例对象为 `false`。<br/><br/>
 ❗请确保目标对象的类型是 `Boolean`。
+## YukiHookModuleStatus [class]
+```kotlin
+object YukiHookModuleStatus
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是一个 Xposed 模块 Hook 状态类。
+### isActive [method]
+```kotlin
+fun isActive(): Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+我们需要监听自己的 Xposed 模块是否被激活，可直接调用此方法。
+## YukiHookXposedInitProxy [interface]
+```kotlin
+interface YukiHookXposedInitProxy
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+YukiHookAPI 的 Xposed 装载 API 调用接口。
+### onHook [method]
+```kotlin
+fun onHook()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+Xposed API 的模块装载调用入口方法。
