@@ -74,3 +74,19 @@ class HookEntryClass : YukiHookXposedInitProxy {
     }
 }
 ```
+### encase [method]
+```kotlin
+fun encase(initiate: PackageParam.() -> Unit)
+```
+```kotlin
+fun encase(vararg hooker: YukiBaseHooker)
+```
+```kotlin
+fun encase(baseContext: Context?, initiate: PackageParam.() -> Unit)
+```
+```kotlin
+fun encase(baseContext: Context?, vararg hooker: YukiBaseHooker)
+```
+<b>变更记录</b><br/><br/>
+在 ```v1.0``` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
