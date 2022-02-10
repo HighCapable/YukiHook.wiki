@@ -184,7 +184,7 @@ loadApp(name = "com.android.phone") {
     // Your code here.
 }
 ```
-详细用法请[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#loadapp-method)进行查看。
+详细用法可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#loadapp-method)进行查看。
 ### 写法优化
 为了使代码更加简洁，你可以删去 `YukiHookAPI` 的名称，将你的 `onHook` 入口写作 `lambda` 形式。
 - 示例如下
