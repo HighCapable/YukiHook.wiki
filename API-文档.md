@@ -47,6 +47,30 @@ fun configs(initiate: Configs.() -> Unit)
 在 ```v1.0``` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 对 ```Configs``` 类实现了一个 ```lambda``` 方法体，你可以轻松的调用它进行配置。<br/><br/>
-<b>功能示例</b>
+<b>功能示例</b><br/><br/>
+你可以在 ```HookEntryClass``` 的 ```onHook``` 方法中调用 ```configs``` 方法完成对 API 的功能配置，实时生效。
+- 示例如下
 ```kotlin
+class HookEntryClass : YukiHookXposedInitProxy {
+
+    override fun onHook() {
+        YukiHookAPI.configs {
+            debugTag = "YukiHookAPI"
+            isDebug = true
+        }
+        // Your another code here.
+    }
+}
+```
+你也可以不通过 ```configs``` 方法，直接进行配置。
+- 示例如下
+```kotlin
+class HookEntryClass : YukiHookXposedInitProxy {
+
+    override fun onHook() {
+        YukiHookAPI.Configs.debugTag = "YukiHookAPI"
+        YukiHookAPI.Configs.isDebug = true
+        // Your another code here.
+    }
+}
 ```
