@@ -201,6 +201,7 @@ if(YukiHookModuleStatus.isActive()) {
     // Your code here.
 }
 ```
+详细用法可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#yukihookmodulestatus-class)进行查看。<br/><br/>
 在太极中的模块无法使用标准方法检测激活状态，此时你可以在 `Activity` 中使用 `isTaichiModuleActive` 判断自身是否被激活。
 - 示例如下
 ```kotlin
