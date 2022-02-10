@@ -475,3 +475,130 @@ fun onHook()
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 Xposed API 的模块装载调用入口方法。
+## YukiHookModulePrefs [class]
+```kotlin
+class YukiHookModulePrefs(private val context: Context?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+实现 Xposed 模块的数据存取，对接 `SharedPreferences` 和 `XSharedPreferences`。<br/><br/>
+在不同环境智能选择存取使用的对象。<br/><br/>
+❗请注意此功能为实验性功能，仅在 LSPosed 环境测试通过。<br/><br/>
+使用 LSPosed 环境请在 `AndroidManifests.xml` 中将 `xposedminversion` 最低设置为 `93`。<br/><br/>
+详见 [New XSharedPreferences](https://github.com/LSPosed/LSPosed/wiki/New-XSharedPreferences#for-the-module)。<br/><br/>
+未使用 LSPosed 环境请将你的模块 `API` 降至 `26` 以下，`YukiHookAPI` 将会尝试使用 `makeWorldReadable` 但仍有可能不成功。<br/><br/>
+❗当你在 Xposed 模块中存取数据的时候 `context` 必须不能是空的。
+### name [method]
+```kotlin
+fun name(name: String): YukiHookModulePrefs
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+自定义 Sp 存储名称。<br/><br/>
+<b>功能示例</b><br/><br/>
+在 `Activity` 中的使用方法。
+- 示例如下
+```kotlin
+modulePrefs.name("custom_name").getString("custom_key")
+```
+在 Xposed 模块环境 `PackageParam` 中的使用方法。
+- 示例如下
+```kotlin
+prefs.name("custom_name").getString("custom_key")
+```
+### getString [method]
+```kotlin
+fun getString(key: String, default: String): String
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取 `String` 键值。
+### getBoolean [method]
+```kotlin
+fun getBoolean(key: String, default: Boolean): Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取 `Boolean` 键值。
+### getInt [method]
+```kotlin
+fun getInt(key: String, default: Int): Int
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取 `Int` 键值。
+### getLong [method]
+```kotlin
+fun getLong(key: String, default: Long): Long
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取 `Long` 键值。
+### getFloat [method]
+```kotlin
+fun getFloat(key: String, default: Float): Float
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取 `Float` 键值。
+### remove [method]
+```kotlin
+fun remove(key: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+移除全部包含 `key` 的存储数据。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
+### putString [method]
+```kotlin
+fun putString(key: String, value: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+存储 `String` 键值。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
+### putBoolean [method]
+```kotlin
+fun putBoolean(key: String, value: Boolean)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+存储 `Boolean` 键值。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
+### putInt [method]
+```kotlin
+fun putInt(key: String, value: Int)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+存储 `Int` 键值。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
+### putLong [method]
+```kotlin
+fun putLong(key: String, value: Long)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+存储 `Long` 键值。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
+### putFloat [method]
+```kotlin
+fun putFloat(key: String, value: Float)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+存储 `Float` 键值。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
