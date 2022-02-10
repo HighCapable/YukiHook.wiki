@@ -222,10 +222,20 @@ fun HookClass.hook(initiate: YukiHookCreater.() -> Unit)
 <b>变更记录</b><br/><br/>
 在 ```v1.0``` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
+这是一切 Hook 的入口创建方法，Hook 方法、构造类。<br/><br/>
+<b>功能示例</b><br/><br/>
 如你所见，Hook 方法体的创建可使用两种方式。<br/><br/>
-通过 ```findClass``` 得到 ```HookClass``` 实例；<br/><br/>
-使用 ```stub``` 或直接拿到 ```Class``` 实例进行创建。<br/><br/>
-<b>功能示例</b>
+通过 ```findClass``` 得到 ```HookClass``` 实例进行创建。
 - 示例如下
 ```kotlin
+findClass(name = "com.example.demo.DemoClass").hook {
+    // Your code here.
+}
+```
+使用 ```stub``` 或直接拿到 ```Class``` 实例进行创建。
+- 示例如下
+```kotlin
+Activity::class.java.hook {
+    // Your code here.
+}
 ```
