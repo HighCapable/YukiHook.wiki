@@ -658,13 +658,13 @@ fun loggerE(tag: String, msg: String, e: Throwable?)
 <b>功能描述</b><br/><br/>
 向 `Logcat` 和 `XposedBridge` 打印日志，级别 `E`，可携带 `e` 异常信息，将打印异常堆栈。<br/><br/>
 `tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
-## ReflectionFactory [kt]
+## *ReflectionFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 这是自定义 `Member` 和 `Class` 相关功能的查找匹配以及 `invoke` 的封装类。
 - 完善中
-## YukiHookFactory [kt]
+## *YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
@@ -686,7 +686,7 @@ fun onHook()
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 子类 Hook 开始。
-## YukiHookCreater [class]
+## *YukiHookCreater [class]
 ```kotlin
 class YukiHookCreater(private val packageParam: PackageParam, private val hookClass: HookClass)
 ```
@@ -695,7 +695,7 @@ class YukiHookCreater(private val packageParam: PackageParam, private val hookCl
 <b>功能描述</b><br/><br/>
 `YukiHookAPI` 核心 Hook 实现类。
 - 完善中
-## MethodFinder [class]
+## *MethodFinder [class]
 ```kotlin
 class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
@@ -704,7 +704,7 @@ class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, 
 <b>功能描述</b><br/><br/>
 `Method` 查找类。
 - 完善中
-## ConstructorFinder [class]
+## *ConstructorFinder [class]
 ```kotlin
 class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
@@ -713,7 +713,7 @@ class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCrea
 <b>功能描述</b><br/><br/>
 `Constructor` 查找类。
 - 完善中
-## FieldFinder [class]
+## *FieldFinder [class]
 ```kotlin
 class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
@@ -722,3 +722,19 @@ class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, p
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
 - 完善中
+## HookClass
+```kotlin
+class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwable?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+自适应异常 `Class` 接管类。
+## VariousClass
+```kotlin
+class VariousClass(vararg var name: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+这是一个不确定性 `Class` 类名装载器。
