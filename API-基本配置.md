@@ -4,7 +4,7 @@
 ```kotlin
 fun configs(initiate: Configs.() -> Unit)
 ```
-`configs` 方法对 `Configs` 类实现了一个 `lambda` 方法体，你可以轻松的调用它进行配置。<br/><br/>。
+`configs` 方法对 `Configs` 类实现了一个 `lambda` 方法体，你可以轻松的调用它进行配置。<br/><br/>
 你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#configs-method)查看有关用法的说明和示例。
 # Hooker 配置
 一个 Xposed 模块或 Hook API 最重要的地方就是 Hooker 的创建与使用，`YukiHookAPI` 提供了两种使用方法。
