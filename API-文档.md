@@ -239,3 +239,35 @@ Activity::class.java.hook {
     // Your code here.
 }
 ```
+## HookParam [class]
+```kotlin
+class HookParam(private val wrapper: HookParamWrapper)
+```
+<b>变更记录</b><br/><br/>
+在 ```v1.0``` 添加<br/><br/>
+<b>功能说明</b><br/><br/>
+Hook 方法、构造类的目标对象实现类。
+### args [field]
+```kotlin
+val args: Array<Any?>
+```
+<b>变更记录</b><br/><br/>
+在 ```v1.0``` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 对象 ```member``` 或 ```constructor``` 的参数对象数组。
+### firstArgs [field]
+```kotlin
+val firstArgs: Any?
+```
+<b>变更记录</b><br/><br/>
+在 ```v1.0``` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 对象 ```member``` 或 ```constructor``` 的参数对象数组第一位。
+### lastArgs [field]
+```kotlin
+val lastArgs: Any?
+```
+<b>变更记录</b><br/><br/>
+在 ```v1.0``` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 对象 ```member``` 或 ```constructor``` 的参数对象数组最后一位。
