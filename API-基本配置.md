@@ -6,10 +6,6 @@ fun configs(initiate: Configs.() -> Unit)
 ```
 `configs` 方法对 `Configs` 类实现了一个 `lambda` 方法体，你可以轻松的调用它进行配置。<br/><br/>
 你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#configs-method)查看有关用法的说明和示例。
-### debugTag 参数
-`debugTag` 参数为模块在调用 `logger` 时打印的日志 `TAG` 名称，你可以方便地进行自定义，并可以在 `Logcat` 和 `XposedBridge.log` 中找到它们。
-### isDebug 参数
-`isDebug` 参数默认为开启状态，开启后模块将会向 `Logcat` 和 `XposedBridge.log` 打印详细的 Hook 日志，关闭后仅会打印 `E` 级别的日志。
 # Hooker 配置
 一个 Xposed 模块或 Hook API 最重要的地方就是 Hooker 的创建与使用，`YukiHookAPI` 提供了两种使用方法。
 ## 通过 Lambda 创建
