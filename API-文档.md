@@ -5,10 +5,12 @@
 后期修改的功能将被追加为 ```Ver $old_version``` ```Ver $new_version 修改```；<br/><br/>
 后期被作废的功能将标记为 ```Ver $version 作废``` 并会标注删除线。
 # API 用法
-## YukiHookAPI [object]
-这是 ```YukiHookAPI``` 的 API 调用总类，Hook 相关功能的开始，Hook 相关功能的配置都在这里。
-### Configs [object]
+## YukiHookAPI [object] [Ver 1.0]
+这是 ```YukiHookAPI``` 的 API 调用总类，Hook 相关功能的开始、Hook 相关功能的配置都在这里。
+### Configs [object] [Ver 1.0]
 对 API 相关功能的配置类。
-#### debugTag [field]
-#### isDebug [field]
+#### debugTag [field] [Ver 1.0]
+模块在调用 ```logger``` 时打印的日志 ```TAG``` 名称，你可以方便地进行自定义，并可以在 ```Logcat``` 和 ```XposedBridge.log``` 中找到它们。
+#### isDebug [field] [Ver 1.0]
+默认为开启状态，开启后模块将会向 ```Logcat``` 和 ```XposedBridge.log``` 打印详细的 Hook 日志，关闭后仅会打印 ```E``` 级别的日志。
 
