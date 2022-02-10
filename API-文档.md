@@ -506,7 +506,7 @@ modulePrefs.name("custom_name").getString("custom_key")
 在 Xposed 模块环境 `PackageParam` 中的使用方法。
 - 示例如下
 ```kotlin
-prefs.name("custom_name").getString("custom_key")
+prefs("custom_name").getString("custom_key")
 ```
 ### getString [method]
 ```kotlin
