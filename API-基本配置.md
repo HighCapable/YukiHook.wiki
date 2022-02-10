@@ -5,32 +5,7 @@
 fun configs(initiate: Configs.() -> Unit)
 ```
 ```configs``` 方法对 ```Configs``` 类实现了一个 ```lambda``` 方法体，你可以轻松的调用它进行配置。<br/><br/>
-你可以在 ```onHook``` 方法中调用 ```configs``` 方法完成对 API 的功能配置，实时生效。
-- 示例如下
-```kotlin
-class HookEntryClass : YukiHookXposedInitProxy {
-
-    override fun onHook() {
-        YukiHookAPI.configs {
-            debugTag = "YukiHookAPI"
-            isDebug = true
-        }
-        // Your another code here.
-    }
-}
-```
-你也可以不通过 ```configs``` 方法，直接进行配置。
-- 示例如下
-```kotlin
-class HookEntryClass : YukiHookXposedInitProxy {
-
-    override fun onHook() {
-        YukiHookAPI.Configs.debugTag = "YukiHookAPI"
-        YukiHookAPI.Configs.isDebug = true
-        // Your another code here.
-    }
-}
-```
+你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#configs-method)查看有关用法的说明和示例。
 ### debugTag 参数
 ```debugTag``` 参数为模块在调用 ```logger``` 时打印的日志 ```TAG``` 名称，你可以方便地进行自定义，并可以在 ```Logcat``` 和 ```XposedBridge.log``` 中找到它们。
 ### isDebug 参数
