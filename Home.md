@@ -209,6 +209,7 @@ if(isTaiChiModuleActive) {
     // Your code here.
 }
 ```
+若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#istaichimoduleactive-field)进行查看。<br/><br/>
 至此，你就完成了对 `YukiHookAPI` 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ## 作为 Hook API 使用
 ### 集成方式
