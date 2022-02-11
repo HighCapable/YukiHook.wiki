@@ -46,7 +46,8 @@ fun encase(vararg hooker: YukiBaseHooker)
 ```
 同样为 `encase` 方法，这里的方法可变数组参数 `hooker` 为创建入口提供了一个对象，你可以将所有继承于 `YukiBaseHooker` 的 Hooker 一次性进行装载。
 ### YukiBaseHooker 用法
-`YukiBaseHooker` 继承于 `PackageParam`，你需要将你的子 Hooker 继承于 `YukiBaseHooker`。
+`YukiBaseHooker` 继承于 `PackageParam`，你需要将你的子 Hooker 继承于 `YukiBaseHooker`。<br/><br/>
+若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#yukibasehooker-class)进行查看。
 - 示例如下
 ```kotlin
 class CustomHooker : YukiBaseHooker() {
