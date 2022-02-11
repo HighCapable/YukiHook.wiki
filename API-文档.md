@@ -729,7 +729,7 @@ class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwa
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-自适应异常 `Class` 接管类。
+自适应异常 `Class` 接管类，`instance` 为实例，`name` 为实例完整包名，`throwable` 为找不到实例的时候抛出的异常。
 ## VariousClass
 ```kotlin
 class VariousClass(vararg var name: String)
@@ -737,4 +737,4 @@ class VariousClass(vararg var name: String)
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-这是一个不确定性 `Class` 类名装载器。
+这是一个不确定性 `Class` 类名装载器，通过 `name` 装载 `Class` 名称数组。
