@@ -861,7 +861,7 @@ fun onHook()
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 子类 Hook 开始。
-## *YukiHookCreater [class]
+## YukiHookCreater [class]
 ```kotlin
 class YukiHookCreater(private val packageParam: PackageParam, private val hookClass: HookClass)
 ```
@@ -869,6 +869,169 @@ class YukiHookCreater(private val packageParam: PackageParam, private val hookCl
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 `YukiHookAPI` 核心 Hook 实现类。
+### thisClass [field]
+```kotlin
+val thisClass: Class<*>
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+得到当前被 Hook 的 `Class`。<br/><br/>
+❗不推荐直接使用，万一得不到 `Class` 对象则会无法处理异常导致崩溃。
+### injectMember [method]
+```kotlin
+fun injectMember(tag: String, initiate: MemberHookCreater.() -> Unit): MemberHookCreater.Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+注入要 Hook 的方法、构造类。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以注入任意方法与构造类，使用 `injectMember` 即可创建一个 `Hook` 对象。
+- 示例如下
+```kotlin
+injectMember {
+    // Your code here.
+}
+```
+你还可以自定义 `tag`，方便你在调试的时候能够区分你的 `Hook` 对象。
+- 示例如下
+```kotlin
+injectMember(tag = "KuriharaYuki") {
+    // Your code here.
+}
+```
+### MemberHookCreater [class]
+```kotlin
+inner class MemberHookCreater(var tag: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+Hook 核心功能实现类，查找和处理需要 Hook 的方法、构造类。
+#### member [field]
+```kotlin
+var member: Member?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+手动指定要 Hook 的方法、构造类。<br/><br/>
+❗并不推荐使用此方法设置目标需要 Hook 的 `Member` 对象，你可以使用 `method` 或 `constructor` 方法。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以调用 `thisClass` 来手动查询要 Hook 的方法。
+- 示例如下
+```kotlin
+injectMember {
+    member = thisClass.obtainMethod("test", StringType)
+    beforeHook {}
+    afterHook {}
+}
+```
+#### allMethods [method]
+```kotlin
+fun allMethods(name: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并 Hook 当前 `Class` 中指定 `name` 的全部方法。<br/><br/>
+<b>功能示例</b><br/><br/>
+使用此方法可将当前类的全部同名方法进行批量 Hook。<br/><br/>
+❗无法准确处理每个方法的 `param`，建议使用 `method` 对每个方法单独 Hook。
+- 示例如下
+```kotlin
+injectMember {
+    allMethods(name = "test")
+    beforeHook {}
+    afterHook {}
+}
+```
+#### allConstructors [method]
+```kotlin
+fun allConstructors()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并 Hook 当前 `Class` 中的全部构造方法。<br/><br/>
+<b>功能示例</b><br/><br/>
+使用此方法可将当前类的全部构造方法进行批量 Hook。<br/><br/>
+❗无法准确处理每个构造方法的 `param`，建议使用 `constructor` 对每个构造方法单独 Hook。
+- 示例如下
+```kotlin
+injectMember {
+    allConstructors()
+    beforeHook {}
+    afterHook {}
+}
+```
+#### method [method]
+```kotlin
+fun method(initiate: MethodFinder.() -> Unit): MethodFinder.Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找当前 `Class` 需要 Hook 的方法。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可参考 [MethodFinder](#methodfinder-class) 查看详细用法。
+- 示例如下
+```kotlin
+injectMember {
+    method {
+        name = "test"
+        param(StringType)
+        returnType = UnitType
+    }
+    beforeHook {}
+    afterHook {}
+}
+```
+#### constructor [method]
+```kotlin
+fun constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFinder.Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找当前 `Class` 需要 Hook 的构造方法。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可参考 [ConstructorFinder](#constructorfinder-class) 查看详细用法。
+- 示例如下
+```kotlin
+injectMember {
+    constructor { param(StringType) }
+    beforeHook {}
+    afterHook {}
+}
+```
+#### field [method]
+```kotlin
+fun field(initiate: FieldFinder.() -> Unit): FieldFinder.Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找 `Field`。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可参考 [FieldFinder](#fieldfinder-class) 查看详细用法。
+- 示例如下
+```kotlin
+injectMember {
+    method {
+        name = "test"
+        param(StringType)
+        returnType = UnitType
+    }
+    afterHook {
+        field {
+            name = "isSweet"
+            type = BooleanType
+        }.setTrue()
+    }
+}
+```
 - 完善中
 ## MethodFinder [class]
 ```kotlin
