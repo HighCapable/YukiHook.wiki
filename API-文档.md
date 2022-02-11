@@ -1485,7 +1485,7 @@ fun onNoSuchField(initiate: (Throwable) -> Unit): Result
 监听找不到变量时。
 #### Instance [class]
 ```kotlin
-inner class Instance(val instance: Any?)
+inner class Instance(private val instance: Any?, val self: Any?)
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
