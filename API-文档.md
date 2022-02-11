@@ -897,7 +897,7 @@ var returnType: Class<*>?
 `Method` 返回值，可不填写返回值，默认模糊查找并取第一个匹配的 `Method`。
 ### param [method]
 ```kotlin
-fun param(vararg param: Class<*>)
+fun param(vararg paramType: Class<*>)
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
