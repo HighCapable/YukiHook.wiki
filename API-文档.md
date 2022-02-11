@@ -1028,7 +1028,7 @@ injectMember {
         field {
             name = "isSweet"
             type = BooleanType
-        }.setTrue()
+        }.get(instance).setTrue()
     }
 }
 ```
@@ -1430,28 +1430,43 @@ fun result(initiate: Result.() -> Unit): Result
 field {
     // Your code here.
 }.result {
-    set("something")
-    get(instance)
+    get(instance).set("something")
+    of<String>(instance)
     give()
     onNoSuchField {}
 }
 ```
-#### set [method]
+#### of [method]
 ```kotlin
-fun set(instance: Any?, any: Any?)
-```
-<b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
-<b>功能描述</b><br/><br/>
-设置变量实例。
-#### get [method]
-```kotlin
-fun <T> get(instance: Any? = null): T?
+fun <T> of(instance: Any?): T?
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 得到变量实例。
+#### get [method]
+```kotlin
+fun get(instance: Any?): Instance
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量实例处理类。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以轻松地得到 `Field` 的实例以及使用它进行设置实例。
+- 示例如下
+```kotlin
+field {
+    // Your code here.
+}.get(instance).set("something")
+```
+如果你取到的是静态 `Field`，可以不需要设置实例。
+- 示例如下
+```kotlin
+field {
+    // Your code here.
+}.get().set("something")
+```
 #### give [method]
 ```kotlin
 fun give(): Field?
@@ -1468,6 +1483,48 @@ fun onNoSuchField(initiate: (Throwable) -> Unit): Result
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 监听找不到变量时。
+#### Instance [class]
+```kotlin
+inner class Instance(val instance: Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 实例变量处理类。
+##### set [method]
+```kotlin
+fun set(any: Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+设置变量实例。
+##### setTrue [method]
+```kotlin
+fun setTrue()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+设置变量实例为 `true`。<br/><br/>
+❗请确保实例对象类型为 `Boolean`。
+##### setFalse [method]
+```kotlin
+fun setFalse()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+设置变量实例为 `false`。<br/><br/>
+❗请确保实例对象类型为 `Boolean`。
+##### setNull [method]
+```kotlin
+fun setNull()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+设置变量实例为 `null`。
 ## HookClass
 ```kotlin
 class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwable?)
