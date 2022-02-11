@@ -727,7 +727,7 @@ val HookClass.normalClass: Class<*>
 将 `HookClass` 转换为 `Class`。
 ### hasMethod [method]
 ```kotlin
-fun Class<*>.hasMethod(name: String, vararg clazz: Class<*>): Boolean
+fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>): Boolean
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
