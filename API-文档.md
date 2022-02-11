@@ -466,7 +466,10 @@ annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePack
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-标识 `YukiHookAPI` 注入 Xposed 入口的类注释。
+标识 `YukiHookAPI` 注入 Xposed 入口的类注释。<br/><br/>
+<b>功能示例</b><br/><br/>
+详情请参考
+- [InjectYukiHookWithXposed 注释](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Xposed-%E6%A8%A1%E5%9D%97%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE#injectyukihookwithxposed-%E6%B3%A8%E9%87%8A)
 ## YukiHookXposedInitProxy [interface]
 ```kotlin
 interface YukiHookXposedInitProxy
