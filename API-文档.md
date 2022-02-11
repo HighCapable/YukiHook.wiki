@@ -783,7 +783,7 @@ fun Class<*>.obtainConstructor(vararg parameterTypes: Class<*>?): Constructor<ou
 查找并得到构造类。
 ### invokeStatic [method]
 ```kotlin
-inline fun <reified T> Method.invokeStatic(vararg param: Any): T?
+inline fun <reified T> Method.invokeStatic(vararg param: Any?): T?
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
@@ -791,7 +791,7 @@ inline fun <reified T> Method.invokeStatic(vararg param: Any): T?
 执行静态方法。
 ### invokeAny [method]
 ```kotlin
-inline fun <reified T> Method.invokeAny(any: Any?, vararg param: Any): T?
+inline fun <reified T> Method.invokeAny(any: Any?, vararg param: Any?): T?
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
