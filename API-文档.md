@@ -797,12 +797,54 @@ inline fun <reified T> Method.invokeAny(any: Any?, vararg param: Any?): T?
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法。
-## *YukiHookFactory [kt]
+## YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 这是 `YukiHookAPI` 相关 `lambda` 方法的封装类以及部分 API 用法。
-- 完善中
+### encase [method]
+```kotlin
+fun YukiHookXposedInitProxy.encase(initiate: PackageParam.() -> Unit)
+```
+```kotlin
+fun YukiHookXposedInitProxy.encase(vararg hooker: YukiBaseHooker)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+在 `YukiHookXposedInitProxy` 中装载 `YukiHookAPI`。
+### modulePrefs [field]
+```kotlin
+val Context.modulePrefs: YukiHookModulePrefs
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取模块的存取对象。
+### modulePrefs [method]
+```kotlin
+fun Context.modulePrefs(name: String): YukiHookModulePrefs
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取模块的存取对象，可设置 `name` 为自定义 Sp 存储名称。
+### processName [field]
+```kotlin
+val Context.processName: String
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前进程名称。
+### isTaiChiModuleActive [field]
+```kotlin
+val Context.isTaiChiModuleActive: Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+判断模块是否在太极、无极中激活。
 ## YukiBaseHooker [class]
 ```kotlin
 abstract class YukiBaseHooker : PackageParam()
