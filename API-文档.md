@@ -982,7 +982,7 @@ fun onNoSuchMethod(initiate: (Throwable) -> Unit): Result
 <b>功能描述</b><br/><br/>
 监听找不到方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
-## *ConstructorFinder [class]
+## ConstructorFinder [class]
 ```kotlin
 class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
@@ -990,7 +990,93 @@ class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCrea
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 查找类。
-- 完善中
+### param [method]
+```kotlin
+fun param(vararg paramType: Class<*>)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 参数。<br/><br/>
+❗无参 `Constructor` 不要使用此方法。<br/><br/>
+❗有参 `Constructor` 必须使用此方法设定参数。
+### RemedyPlan [class]
+```kotlin
+inner class RemedyPlan
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 重查找实现类，可累计失败次数直到查找成功。
+#### constructor [method]
+```kotlin
+fun constructor(initiate: ConstructorFinder.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+创建需要重新查找的 `Constructor`。<br/><br/>
+你可以添加多个备选构造方法，直到成功为止，若最后依然失败，将停止查找并输出错误日志。
+### Result [class]
+```kotlin
+inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 查找结果实现类。
+#### result [method]
+```kotlin
+fun result(initiate: Result.() -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+创建监听结果事件方法体。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以使用 `lambda` 形式创建 `Result` 类。
+- 示例如下
+```kotlin
+constructor {
+    // Your code here.
+}.result {
+    remedys {}
+    onNoSuchConstructor {}
+}
+```
+#### remedys [method]
+```kotlin
+fun remedys(initiate: RemedyPlan.() -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+创建构造方法重查找功能。<br/><br/>
+<b>功能示例</b><br/><br/>
+当你遇到一种构造方法可能存在不同形式的存在时，可以使用 `RemedyPlan` 重新查找它，而没有必要使用 `onNoSuchConstructor` 捕获异常二次查找构造方法。<br/><br/>
+若第一次查找失败了，你还可以在这里继续添加此方法体直到成功为止。
+- 示例如下
+```kotlin
+constructor {
+    // Your code here.
+}.remedys {
+    constructor {
+        // Your code here.
+    }
+    constructor {
+        // Your code here.
+    }
+}
+```
+#### onNoSuchConstructor [method]
+```kotlin
+fun onNoSuchConstructor(initiate: (Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+监听找不到构造方法时。<br/><br/>
+只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
 ## *FieldFinder [class]
 ```kotlin
 class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
