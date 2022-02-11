@@ -669,12 +669,134 @@ fun loggerE(tag: String, msg: String, e: Throwable?)
 <b>功能描述</b><br/><br/>
 向 `Logcat` 和 `XposedBridge` 打印日志，级别 `E`，可携带 `e` 异常信息，将打印异常堆栈。<br/><br/>
 `tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
-## *ReflectionFactory [kt]
+## ReflectionFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 这是自定义 `Member` 和 `Class` 相关功能的查找匹配以及 `invoke` 的封装类。
-- 完善中
+### clazz [field]
+```kotlin
+val String.clazz: Class<*>
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+字符串转换为实体类。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以轻松地将 `String` 类型的 `Class` 包名转为 `Class` 实例。
+- 示例如下
+```kotlin
+"com.example.demo.DemoClass".clazz
+```
+为了美观，你可以把字符串用 `(` `)` 括起来。
+- 示例如下
+```kotlin
+("com.example.demo.DemoClass").clazz
+```
+### hasClass [field]
+```kotlin
+val String.hasClass: Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+通过字符串查找类是否存在。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以轻松的使用此方法判断字符串中的类是否存在。
+- 示例如下
+```kotlin
+if("com.example.demo.DemoClass".hasClass) {
+    // Your code here.
+}
+```
+### hookClass [field]
+```kotlin
+val Class<*>.hookClass: HookClass
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+将 `Class` 转换为 `HookClass`。
+### normalClass [field]
+```kotlin
+val HookClass.normalClass: Class<*>
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+将 `HookClass` 转换为 `Class`。
+### hasMethod [method]
+```kotlin
+fun Class<*>.hasMethod(name: String, vararg clazz: Class<*>): Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找方法是否存在。
+### obtainStaticFieldAny [method]
+```kotlin
+inline fun <reified T> Class<*>.obtainStaticFieldAny(name: String): T?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并得到静态 `Field` 的实例。
+### obtainFieldAny [method]
+```kotlin
+inline fun <reified T> Class<*>.obtainFieldAny(any: Any?, name: String): T?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并得到 `Field` 的实例。
+### modifyStaticField [method]
+```kotlin
+fun Class<*>.modifyStaticField(name: String, value: Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+修改静态 `Field` 的实例内容。
+### modifyField [method]
+```kotlin
+fun Class<*>.modifyField(any: Any?, name: String, value: Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+修改 `Field` 的实例内容。
+### obtainMethod [method]
+```kotlin
+fun Class<*>.obtainMethod(name: String, vararg clazz: Class<*>): Method?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并得到方法。
+### obtainConstructor [method]
+```kotlin
+fun Class<*>.obtainConstructor(vararg parameterTypes: Class<*>?): Constructor<out Any>?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并得到构造类。
+### invokeStatic [method]
+```kotlin
+inline fun <reified T> Method.invokeStatic(vararg param: Any): T?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+执行静态方法。
+### invokeAny [method]
+```kotlin
+inline fun <reified T> Method.invokeAny(any: Any?, vararg param: Any): T?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法。
 ## *YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
