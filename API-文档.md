@@ -1,7 +1,7 @@
 # 文档介绍
 这里的文档将同步最新 API 版本的相关用法，请保持 `YukiHookAPI` 为最新版本以使用最新版本的功能。
 ## 变更记录说明
-首个版本的功能将标记为 `v$version`；<br/><br/>efa
+首个版本的功能将标记为 `v$version`；<br/><br/>
 后期新增加的功能将标记为 `v$version` `新增`；<br/><br/>
 后期修改的功能将被追加为 `V$version` `修改`；<br/><br/>
 后期被作废的功能将标记为 `v$version` `作废` 并会标注删除线。
@@ -767,7 +767,7 @@ fun Class<*>.modifyField(any: Any?, name: String, value: Any?)
 修改 `Field` 的实例内容。
 ### obtainMethod [method]
 ```kotlin
-fun Class<*>.obtainMethod(name: String, vararg clazz: Class<*>): Method?
+fun Class<*>.obtainMethod(name: String, vararg paramType: Class<*>): Method?
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
@@ -775,7 +775,7 @@ fun Class<*>.obtainMethod(name: String, vararg clazz: Class<*>): Method?
 查找并得到方法。
 ### obtainConstructor [method]
 ```kotlin
-fun Class<*>.obtainConstructor(vararg parameterTypes: Class<*>?): Constructor<out Any>?
+fun Class<*>.obtainConstructor(vararg paramType: Class<*>): Constructor<out Any>?
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
