@@ -1032,7 +1032,148 @@ injectMember {
     }
 }
 ```
-- 完善中
+#### beforeHook [method]
+```kotlin
+fun beforeHook(initiate: HookParam.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+在方法执行完成前 Hook。
+#### afterHook [method]
+```kotlin
+fun afterHook(initiate: HookParam.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+在方法执行完成后 Hook。
+#### replaceAny [method]
+```kotlin
+fun replaceAny(initiate: HookParam.() -> Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+拦截并替换此方法内容，给出返回值。
+#### replaceUnit [method]
+```kotlin
+fun replaceUnit(initiate: HookParam.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+拦截并替换此方法内容，没有返回值，可以称为 `Void`。
+#### replaceTo [method]
+```kotlin
+fun replaceTo(any: Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+拦截并替换方法返回值。
+#### replaceToTrue [method]
+```kotlin
+fun replaceToTrue()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+拦截并替换方法返回值为 `true`。<br/><br/>
+❗确保替换方法的返回对象为 `Boolean`。
+#### replaceToFalse [method]
+```kotlin
+fun replaceToFalse()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+拦截并替换方法返回值为 `false`。<br/><br/>
+❗确保替换方法的返回对象为 `Boolean`。
+#### intercept [method]
+```kotlin
+fun intercept()
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+拦截此方法。<br/><br/>
+❗这将会禁止此方法执行并返回 `null`。
+#### Result [class]
+```kotlin
+inner class Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 Hook 结果实现类。
+##### failures [method]
+```kotlin
+fun failures(initiate: Result.() -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+创建监听失败事件方法体。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以使用此方法为 `Result` 类创建 `lambda` 方法体。
+- 示例如下
+```kotlin
+injectMember {
+    // Your code here.
+}.failures {
+    ignoredConductFailure()
+    onHookingFailure {}
+}
+```
+##### onConductFailure [method]
+```kotlin
+fun onConductFailure(initiate: (HookParam, Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 Hook 进行过程中发生错误的回调方法。
+##### onHookingFailure [method]
+```kotlin
+fun onHookingFailure(initiate: (Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 Hook 开始时发生错误的回调方法。
+##### onAllFailure [method]
+```kotlin
+fun onAllFailure(initiate: (Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+监听全部 Hook 过程发生错误的回调方法。
+##### ignoredConductFailure [method]
+```kotlin
+fun ignoredConductFailure(): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略 Hook 进行过程中发生的错误。
+##### ignoredHookingFailure [method]
+```kotlin
+fun ignoredHookingFailure(): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略 Hook 开始时发生的错误。
+##### ignoredAllFailure [method]
+```kotlin
+fun ignoredAllFailure(): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略全部 Hook 过程发生的错误。
 ## MethodFinder [class]
 ```kotlin
 class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
