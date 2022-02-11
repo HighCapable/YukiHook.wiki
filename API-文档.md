@@ -195,7 +195,7 @@ fun findClass(various: VariousClass): HookClass
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-通过完整包名+名称查找需要被 Hook 的 Class。<br/><br/>
+通过完整包名+名称查找需要被 Hook 的 `Class`。<br/><br/>
 <b>功能示例</b><br/><br/>
 你可以使用三种方式查找你需要 Hook 的目标 `Class`。<br/><br/>
 你可以直接将被查找的 `Class` 完整包名+名称填入 `name` 中。
