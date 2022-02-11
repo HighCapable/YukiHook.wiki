@@ -459,6 +459,14 @@ fun isActive(): Boolean
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 我们需要监听自己的 Xposed 模块是否被激活，可直接调用此方法。
+## InjectYukiHookWithXposed [annotation]
+```kotlin
+annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePackageName: String)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+标识 `YukiHookAPI` 注入 Xposed 入口的类注释。
 ## YukiHookXposedInitProxy [interface]
 ```kotlin
 interface YukiHookXposedInitProxy
