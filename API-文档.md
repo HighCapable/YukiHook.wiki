@@ -1,7 +1,7 @@
 # 文档介绍
 这里的文档将同步最新 API 版本的相关用法，请保持 `YukiHookAPI` 为最新版本以使用最新版本的ddwdwdwwqdwd功能。
 ## 变更记录说明
-首个版本的功能将标记为 `v$version`；<br/><br/>
+首个版本的功能将标记为 `v$version`；<br/><br/>x
 后期新增加的功能将标记为 `v$version` `新增`；<br/><br/>
 后期修改的功能将被追加为 `v$version` `修改`；<br/><br/>
 后期被作废的功能将标记为 `v$version` `作废` 并会标注删除线。
