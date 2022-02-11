@@ -1077,7 +1077,7 @@ fun onNoSuchConstructor(initiate: (Throwable) -> Unit): Result
 <b>功能描述</b><br/><br/>
 监听找不到构造方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
-## *FieldFinder [class]
+## FieldFinder [class]
 ```kotlin
 class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
@@ -1085,7 +1085,85 @@ class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, p
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
-- 完善中
+### name [field]
+```kotlin
+val name: String
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 名称。<br/><br/>
+❗必须设置。
+### type [field]
+```kotlin
+var type: Class<*>?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 类型。<br/><br/>
+❗必须设置。
+### Result [class]
+```kotlin
+inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 查找结果实现类。
+#### result [method]
+```kotlin
+fun result(initiate: Result.() -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+创建监听结果事件方法体。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以使用 `lambda` 形式创建 `Result` 类。
+- 示例如下
+```kotlin
+field {
+    // Your code here.
+}.result {
+    set("something")
+    get(instance)
+    give()
+    onNoSuchField {}
+}
+```
+#### set [method]
+```kotlin
+fun set(instance: Any?, any: Any?)
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+设置变量实例。
+#### get [method]
+```kotlin
+fun <T> get(instance: Any? = null): T?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量实例。
+#### give [method]
+```kotlin
+fun give(): Field?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量本身。
+#### onNoSuchField [method]
+```kotlin
+fun onNoSuchField(initiate: (Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+监听找不到变量时。
 ## HookClass
 ```kotlin
 class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwable?)
