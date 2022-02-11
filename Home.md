@@ -1,11 +1,11 @@
 # 简介
-Yuki Hook API 是一个使用 `Kotlin` 重构的 `Xposed API`。
+`YukiHookAPI` 是一个使用 `Kotlin` 重构的 `Xposed` `API`。
 # 用途
-Yuki Hook API 完全采用 `Kotlin Lambda` 语法构建，抛弃原始不太友好的 `XposedHelper`，你可以使用它来轻松创建 Xposed 模块以及轻松实现自定义 Hook API。
+`YukiHookAPI` 完全采用 `Kotlin` `Lambda` 语法构建，抛弃原始不太友好的 `XposedHelper`，你可以使用它来轻松创建 Xposed 模块以及轻松实现自定义 Hook API。
 # 支持语言
-建议使用 `Kotlin`，框架部分代码构成同样兼容 `Java` 但基础 Hook 场景的实现可能完全无法使用，Wiki 全部的 Demo 和示例代码都将使用 `Kotlin` 进行描述，如果你完全不会使用 `Kotlin` 那你将有可能无法使用 Yuki Hook API。
+建议使用 `Kotlin`，框架部分代码构成同样兼容 `Java` 但基础 Hook 场景的实现可能完全无法使用，Wiki 全部的 Demo 和示例代码都将使用 `Kotlin` 进行描述，如果你完全不会使用 `Kotlin` 那你将有可能无法使用 `YukiHookAPI`。
 # 快速开始
-快速了解 Yuki Hook API 并集成到你的项目中。
+快速了解 `YukiHookAPI` 并集成到你的项目中。
 ## 集成依赖
 在你的项目 `build.gradle` 中添加依赖。
 - 示例如下
@@ -205,11 +205,11 @@ if(YukiHookModuleStatus.isActive()) {
 在太极中的模块无法使用标准方法检测激活状态，此时你可以在 `Activity` 中使用 `isTaichiModuleActive` 判断自身是否被激活。
 - 示例如下
 ```kotlin
-if(isTaichiModuleActive) {
+if(isTaiChiModuleActive) {
     // Your code here.
 }
 ```
-至此，你就完成了对 Yuki Hook API 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
+至此，你就完成了对 `YukiHookAPI` 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ## 作为 Hook API 使用
 ### 集成方式
 创建你的自定义 `Application`。<br/><br/>
@@ -223,7 +223,7 @@ override fun attachBaseContext(base: Context?) {
     // 装载 Pine
     PineConfig.debug = true
     PineConfig.debuggable = BuildConfig.DEBUG
-    // 装载 Yuki Hook API
+    // 装载 YukiHookAPI
     YukiHookAPI.encase(base) {
         // Your code here.
     }
@@ -237,4 +237,4 @@ override fun attachBaseContext(base: Context?) {
 由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效。<br/>
 ~~`YukiHookModuleStatus`~~ ~~`YukiHookModulePrefs`~~
 # 写在最后
-至此，你应当已经基本掌握 Yuki Hook API 的使用方式，你可以继续向下查看其它页面，了解具体的使用方法。
+至此，你应当已经基本掌握 `YukiHookAPI` 的使用方式，你可以继续向下查看其它页面，了解具体的使用方法。
