@@ -182,6 +182,50 @@ fun loadHooker(hooker: YukiBaseHooker)
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 装载 Hook 子类，你可以填入 `hooker` 在 Hooker 中继续装载 Hooker。
+### clazz [field]
+```kotlin
+val String.clazz: Class<*>
+```
+```kotlin
+val VariousClass.clazz: Class<*>
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+字符串、`VariousClass` 转换为实体类。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以轻松地将 `String` 类型的 `Class` 包名转为 `Class` 实例。
+- 示例如下
+```kotlin
+"com.example.demo.DemoClass".clazz
+```
+为了美观，你可以把字符串用 `(` `)` 括起来。
+- 示例如下
+```kotlin
+("com.example.demo.DemoClass").clazz
+```
+你还可以创建一个 `VariousClass`，并转换为实体类。<br/><br/>
+`VariousClass` 会枚举所有设置的 `Class` 并最终获得完全匹配的那一个。
+- 示例如下
+```kotlin
+VariousClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2").clazz
+```
+### hasClass [field]
+```kotlin
+val String.hasClass: Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+通过字符串使用当前 `appClassLoader` 查找类是否存在。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以轻松的使用此方法判断字符串中的类是否存在。
+- 示例如下
+```kotlin
+if("com.example.demo.DemoClass".hasClass) {
+    // Your code here.
+}
+```
 ### findClass [method]
 ```kotlin
 fun findClass(name: String): HookClass
@@ -683,25 +727,6 @@ fun loggerE(tag: String, msg: String, e: Throwable?)
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 这是自定义 `Member` 和 `Class` 相关功能的查找匹配以及 `invoke` 的封装类。
-### clazz [field]
-```kotlin
-val String.clazz: Class<*>
-```
-<b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
-<b>功能描述</b><br/><br/>
-字符串转换为实体类。<br/><br/>
-<b>功能示例</b><br/><br/>
-你可以轻松地将 `String` 类型的 `Class` 包名转为 `Class` 实例。
-- 示例如下
-```kotlin
-"com.example.demo.DemoClass".clazz
-```
-为了美观，你可以把字符串用 `(` `)` 括起来。
-- 示例如下
-```kotlin
-("com.example.demo.DemoClass").clazz
-```
 ### hasClass [field]
 ```kotlin
 val String.hasClass: Boolean
@@ -711,7 +736,8 @@ val String.hasClass: Boolean
 <b>功能描述</b><br/><br/>
 通过字符串查找类是否存在。<br/><br/>
 <b>功能示例</b><br/><br/>
-你可以轻松的使用此方法判断字符串中的类是否存在。
+你可以轻松的使用此方法判断字符串中的类是否存在。<br/><br/>
+❗此查找仅限使用当前的 `ClassLoader`，若要指定 `ClassLoader` 请使用下方的 `hasClass` 同名方法。
 - 示例如下
 ```kotlin
 if("com.example.demo.DemoClass".hasClass) {
@@ -734,6 +760,33 @@ val HookClass.normalClass: Class<*>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 将 `HookClass` 转换为 `Class`。
+### classOf [method]
+```kotlin
+fun classOf(name: String, loader: ClassLoader?): Class<*>
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+通过字符串使用指定的 `ClassLoader` 转换为实体类。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以直接填写你要查找的目标 `Class`，必须在当前 `ClassLoader` 下存在。
+- 示例如下
+```kotlin
+classOf(name = "com.example.demo.DemoClass")
+```
+你还可以自定义 `Class` 所在的 `ClassLoader`。
+- 示例如下
+```kotlin
+classOf(name = "com.example.demo.DemoClass", classLoader)
+```
+### hasClass [method]
+```kotlin
+fun String.hasClass(loader: ClassLoader?): Boolean
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+通过字符串使用指定的 `ClassLoader` 查找类是否存在。
 ### hasMethod [method]
 ```kotlin
 fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>): Boolean
@@ -1398,6 +1451,15 @@ class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, p
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
+### classSet [field]
+```kotlin
+val classSet: Class<*>?
+```
+<b>变更记录</b><br/><br/>
+在 `v1.0` 添加<br/><br/>
+<b>功能描述</b><br/><br/>
+需要查找的 `Field` 所在的 `Class`。<br/><br/>
+如果不填写则默认使用当前的 `hookClass`。
 ### name [field]
 ```kotlin
 val name: String
