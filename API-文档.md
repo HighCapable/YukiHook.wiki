@@ -617,17 +617,20 @@ fun putFloat(key: String, value: Float)
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-这是一个预置 Hook 类型的常量类，主要为 `Android` 相关组件的 `Class` 内容，跟随版本更新会逐一进行增加。
+这是一个预置 Hook 类型的常量类，主要为 `Android` 相关组件的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
+详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/android/ComponentTypeFactory.kt)进行查看。
 ## ViewTypeFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-这是一个预置 Hook 类型的常量类，主要为 `Android` 相关 `Widget` 的 `Class` 内容，跟随版本更新会逐一进行增加。
+这是一个预置 Hook 类型的常量类，主要为 `Android` 相关 `Widget` 的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
+详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/android/ViewTypeFactory.kt)进行查看。
 ## VariableTypeFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-这是一个预置 Hook 类型的常量类，主要为 `Java` 相关基本变量类型的 `Class` 内容，跟随版本更新会逐一进行增加。
+这是一个预置 Hook 类型的常量类，主要为 `Java` 相关基本变量类型的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
+详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/java/VariableTypeFactory.kt)进行查看。
 ## LoggerFactory [kt]
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
