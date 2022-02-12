@@ -6,7 +6,7 @@
 后期修改的功能将被追加为 `v$version` `修改`；<br/><br/>
 后期被作废的功能将标记为 `v$version` `作废` 并会标注删除线。
 ## 功能描述说明
-功能描述主要介绍当前 API 的相关用法和用途。asd
+功能描述主要介绍当前 API 的相关用法和用途。
 ## 功能示例说明
 功能示例主要展示了当前 API 的基本用法示例，可供参考。
 # Public API 用法
@@ -1603,7 +1603,7 @@ class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwa
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
 <b>功能描述</b><br/><br/>
-自适应异常 `Class` 接管类，`instance` 为实例，`name` 为实例完整包名，`throwable` 为找不到实例的时候抛出的异常。
+创建一个当前 Hook 的 `Class` 接管类，`instance` 为实例，`name` 为实例完整包名，`throwable` 为找不到实例的时候抛出的异常。
 ## VariousClass
 ```kotlin
 class VariousClass(vararg var name: String)
