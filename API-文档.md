@@ -754,7 +754,7 @@ val Class<*>.hookClass: HookClass
 将 `Class` 转换为 `HookClass`。
 ### normalClass [field]
 ```kotlin
-val HookClass.normalClass: Class<*>
+val HookClass.normalClass: Class<*>?
 ```
 <b>变更记录</b><br/><br/>
 在 `v1.0` 添加<br/><br/>
