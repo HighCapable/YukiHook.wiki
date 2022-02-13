@@ -15,6 +15,8 @@ allprojects {
         google()
         // ❗作为 Xposed 模块使用务必添加，其它情况可选
         maven { url "https://dl.bintray.com/kotlin/kotlin-eap" }
+        // ❗作为 Xposed 模块使用务必添加，其它情况可选
+        maven { url "https://api.xposed.info/" }
         mavenCentral()
     }
 }
