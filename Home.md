@@ -32,13 +32,14 @@ plugins {
 ```gradle
 dependencies {
     // 基础依赖
-    implementation 'com.highcapable.yukihookapi:yukihookapi:$version' // 暂未上传 Maven
+    implementation 'com.highcapable.yukihookapi:api:$version'
     // ❗作为 Xposed 模块使用务必添加，其它情况可选
     compileOnly 'de.robv.android.xposed:api:82'
     // ❗作为 Xposed 模块使用务必添加，其它情况可选
-    ksp 'com.highcapable.yukihookapi:yukihookapi-ksp-xposed:$version' // 暂未上传 Maven
+    ksp 'com.highcapable.yukihookapi:ksp-xposed:$version'
 }
 ```
+当前 `YukiHookAPI` 发布的 `version` 可在 `README.md` 中找到。
 ## 作为 Xposed 模块使用
 在你的 `AndroidManifest.xml` 中添加基础代码。
 - 示例如下
