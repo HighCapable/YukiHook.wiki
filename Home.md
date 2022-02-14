@@ -222,7 +222,7 @@ if(isTaiChiModuleActive) {
 创建你的自定义 `Application`。<br/><br/>
 ❗无论使用任何 `Hook Framework`，你都需要加入其对接的 Xposed 依赖支持。<br/><br/>
 ❗若目标 `Hook Framework` 没有集成 Xposed API 你需要自行实现并对接 `XposedBridge`。<br/><br/>
-最后在 `attachBaseContext` 中添加 `YukiHookAPI.encase` 方法。
+在 `attachBaseContext` 中添加 `YukiHookAPI.encase` 方法。
 - 示例如下
 ```kotlin
 override fun attachBaseContext(base: Context?) {
