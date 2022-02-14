@@ -220,6 +220,7 @@ if(isTaiChiModuleActive) {
 ## 作为 Hook API 使用
 ### 集成方式
 创建你的自定义 `Application`。<br/><br/>
+货必须开最大秀很热了才能右方套多
 此处使用第三方 Hook 框架 [Pine](https://github.com/canyie/pine) 举例。<br/><br/>
 ❗无论任何第三方 Hook 框架，你都需要加入其对接的 Xposed 支持依赖，对于 `Pine` 请加入 `top.canyie.pine:xposed` 依赖。<br/><br/>
 ❗若目标 Hook 框架没有集成 Xposed API 你需要自行实现并对接 `XposedBridge`。<br/><br/>
