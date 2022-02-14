@@ -1,5 +1,6 @@
 # 简介
-`YukiHookAPI` 是一个使用 `Kotlin` 重构的 `Xposed` `API`。
+`YukiHookAPI` 是一个使用 `Kotlin` 重构的 `Xposed` `API`。<br/><br/>
+`YukiHookAPI` 是一个 Hook API 框架，本身不提供任何 Hook 功能。
 # 用途
 `YukiHookAPI` 完全采用 `Kotlin` `lambda` 语法构建，抛弃原始不太友好的 `XposedHelper`，你可以使用它来轻松创建 Xposed 模块以及轻松实现自定义 Hook API。
 # 支持语言
