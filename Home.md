@@ -26,7 +26,7 @@ allprojects {
 ```gradle
 plugins {
     // ❗作为 Xposed 模块使用务必添加，其它情况可选
-    id 'com.google.devtools.ksp' version '$ksp_version'
+    id 'com.google.devtools.ksp' version '<version>'
 }
 ```
 在你的 app `build.gradle` 中添加依赖。
@@ -34,11 +34,11 @@ plugins {
 ```gradle
 dependencies {
     // 基础依赖
-    implementation 'com.highcapable.yukihookapi:api:$version'
+    implementation 'com.highcapable.yukihookapi:api:<version>'
     // ❗作为 Xposed 模块使用务必添加，其它情况可选
     compileOnly 'de.robv.android.xposed:api:82'
     // ❗作为 Xposed 模块使用务必添加，其它情况可选
-    ksp 'com.highcapable.yukihookapi:ksp-xposed:$version'
+    ksp 'com.highcapable.yukihookapi:ksp-xposed:<version>'
 }
 ```
 当前 `YukiHookAPI` 发布的 `version` 可在 `README.md` 中找到。
