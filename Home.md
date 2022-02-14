@@ -220,17 +220,16 @@ if(isTaiChiModuleActive) {
 ## 作为 Hook API 使用
 ### 集成方式
 创建你的自定义 `Application`。<br/><br/>
-货必须开最大秀很热了才能右方套多
-此处使用第三方 Hook 框架 [Pine](https://github.com/canyie/pine) 举例。<br/><br/>
-❗无论任何第三方 Hook 框架，你都需要加入其对接的 Xposed 支持依赖，对于 `Pine` 请加入 `top.canyie.pine:xposed` 依赖。<br/><br/>
-❗若目标 Hook 框架没有集成 Xposed API 你需要自行实现并对接 `XposedBridge`。<br/><br/>
+❗无论使用任何 `Hook Framework`，你都需要加入其对接的 Xposed 依赖支持。<br/><br/>
+❗若目标 `Hook Framework` 没有集成 Xposed API 你需要自行实现并对接 `XposedBridge`。<br/><br/>
 最后在 `attachBaseContext` 中添加 `YukiHookAPI.encase` 方法。
 - 示例如下
 ```kotlin
 override fun attachBaseContext(base: Context?) {
-    // 装载 Pine
-    PineConfig.debug = true
-    PineConfig.debuggable = BuildConfig.DEBUG
+    // 装载 Hook Framework
+    //
+    // Your code here.
+    //
     // 装载 YukiHookAPI
     YukiHookAPI.encase(base) {
         // Your code here.
@@ -238,10 +237,10 @@ override fun attachBaseContext(base: Context?) {
     super.attachBaseContext(base)
 }
 ```
-然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE#%E4%BD%9C%E4%B8%BA-hook-api-%E4%BD%BF%E7%94%A8%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E5%9C%B0%E6%96%B9)查看异同点和注意事项。<br/><br/>
-你无需再使用 `loadApp` 进行包装，可直接开始编写你的 Hook 代码。<br/><br/>
+然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致。<br/><br/>
+若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Hook-API-%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)进行查看。<br/><br/>
 有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
-### 使用限制
+### 特别说明
 由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效。<br/>
 ~~`YukiHookModuleStatus`~~ ~~`YukiHookModulePrefs`~~
 # 写在最后
