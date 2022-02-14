@@ -238,8 +238,7 @@ override fun attachBaseContext(base: Context?) {
 }
 ```
 然后，你就可以开始编写 Hook 代码了，方式与作为 Xposed 模块使用基本一致。<br/><br/>
-若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Hook-API-%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)进行查看。<br/><br/>
-有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
+有关作为 Hook API 使用的相关配置详细内容，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/%E4%BD%9C%E4%B8%BA-Hook-API-%E4%BD%BF%E7%94%A8%E7%9A%84%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE)继续阅读。
 ### 特别说明
 由于你使用了自定义的 Hook 框架而并非模块，以下功能将不再有效。<br/>
 ~~`YukiHookModuleStatus`~~ ~~`YukiHookModulePrefs`~~
