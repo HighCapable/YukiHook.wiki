@@ -1,6 +1,7 @@
 # 依赖配置
 作为 Hook API 通常为做自身 APP 热更新或功能需要以及产品测试的 Hook 操作。<br/><br/>
-你只需要集成 `com.highcapable.yukihookapi:api` 依赖即可。
+你只需要集成 `com.highcapable.yukihookapi:api` 依赖即可。<br/><br/>
+然后请集成你目标使用的 `Hook Framework` 依赖。
 # 入口配置
 创建你的自定义 `Application`。<br/><br/>
 在 `attachBaseContext` 中添加 `YukiHookAPI.encase` 方法。
