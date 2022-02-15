@@ -1,10 +1,11 @@
 # 文档介绍
 这里的文档将同步最新 API 版本的相关用法，请保持 `YukiHookAPI` 为最新版本以使用最新版本的功能。
 ## 变更记录说明
-首个版本的功能将标记为 `v$version`；<br/><br/>
+首个版本的功能将标记为 `v$version` `添加`；<br/><br/>
 后期新增加的功能将标记为 `v$version` `新增`；<br/><br/>
 后期修改的功能将被追加为 `v$version` `修改`；<br/><br/>
-后期被作废的功能将标记为 `v$version` `作废` 并会标注删除线。
+后期被作废的功能将标记为 `v$version` `作废` 并会标注删除线；<br/><br/>
+后期被删除的功能将标记为 `v$version` `移除` 并会标注删除线。
 ## 功能描述说明
 功能描述主要介绍当前 API 的相关用法和用途。
 ## 功能示例说明
@@ -15,7 +16,7 @@
 object YukiHookAPI
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能说明</b><br/><br/>
 这是 `YukiHookAPI` 的 API 调用总类，Hook 相关功能的开始、Hook 相关功能的配置都在这里。
 ### Configs [object]
@@ -23,7 +24,7 @@ object YukiHookAPI
 object Configs
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 对 API 相关功能的配置类。
 #### debugTag [field]
@@ -31,7 +32,7 @@ object Configs
 var debugTag: String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 模块在调用 `logger` 时打印的日志 `TAG` 名称，你可以方便地进行自定义，并可以在 `Logcat` 和 `XposedBridge.log` 中找到它们。
 #### isDebug [field]
@@ -39,7 +40,7 @@ var debugTag: String
 var isDebug: Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 默认为开启状态，开启后模块将会向 `Logcat` 和 `XposedBridge.log` 打印详细的 Hook 日志，关闭后仅会打印 `E` 级别的日志。
 ### configs [method]
@@ -47,7 +48,7 @@ var isDebug: Boolean
 fun configs(initiate: Configs.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 对 `Configs` 类实现了一个 `lambda` 方法体，你可以轻松的调用它进行配置。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -91,7 +92,7 @@ fun encase(baseContext: Context?, initiate: PackageParam.() -> Unit)
 fun encase(baseContext: Context?, vararg hooker: YukiBaseHooker)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 装载 Hook 入口的核心方法。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -104,7 +105,7 @@ fun encase(baseContext: Context?, vararg hooker: YukiBaseHooker)
 open class PackageParam(private var wrapper: PackageParamWrapper?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 装载 Hook 的目标 APP 入口对象实现类。
 ### appClassLoader [field]
@@ -112,7 +113,7 @@ open class PackageParam(private var wrapper: PackageParamWrapper?)
 val appClassLoader：ClassLoader
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook APP 的 `ClassLoader`。
 ### appInfo [field]
@@ -120,7 +121,7 @@ val appClassLoader：ClassLoader
 val appInfo: ApplicationInfo
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 APP 的 `ApplicationInfo`。
 ### processName [field]
@@ -128,7 +129,7 @@ val appInfo: ApplicationInfo
 val processName: String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook APP 的进程名称。
 ### packageName [field]
@@ -136,7 +137,7 @@ val processName: String
 val packageName: String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook APP 的包名。
 ### isFirstApplication [field]
@@ -144,7 +145,7 @@ val packageName: String
 val isFirstApplication: Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook APP 是否为第一个 `Application`。
 ### prefs [field]
@@ -152,7 +153,7 @@ val isFirstApplication: Boolean
 val prefs: YukiHookModulePrefs
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获得当前使用的存取数据对象缓存实例。
 ### prefs [method]
@@ -160,7 +161,7 @@ val prefs: YukiHookModulePrefs
 fun prefs(name: String): YukiHookModulePrefs
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获得当前使用的存取数据对象缓存实例，你可以通过 `name` 来自定义 Sp 存储的名称。
 ### loadApp [method]
@@ -171,7 +172,7 @@ fun loadApp(name: String, initiate: PackageParam.() -> Unit)
 fun loadApp(name: String, hooker: YukiBaseHooker)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 装载并 Hook 指定包名的 APP，`name` 为 APP 的包名，后方的两个参数一个可作为 `lambda` 方法体使用，一个可以直接装载子 Hooker。
 ### loadHooker [method]
@@ -179,7 +180,7 @@ fun loadApp(name: String, hooker: YukiBaseHooker)
 fun loadHooker(hooker: YukiBaseHooker)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 装载 Hook 子类，你可以填入 `hooker` 在 Hooker 中继续装载 Hooker。
 ### clazz [field]
@@ -190,7 +191,7 @@ val String.clazz: Class<*>
 val VariousClass.clazz: Class<*>
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 字符串、`VariousClass` 转换为实体类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -215,7 +216,7 @@ VariousClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2").clazz
 val String.hasClass: Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 通过字符串使用当前 `appClassLoader` 查找类是否存在。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -233,11 +234,10 @@ fun findClass(name: String): HookClass
 ```kotlin
 fun findClass(vararg name: String): HookClass
 ```
-```kotlin
-fun findClass(various: VariousClass): HookClass
-```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+移除了 ~~`findClass(various: VariousClass)`~~ 方法<br/><br/>
 <b>功能描述</b><br/><br/>
 通过完整包名+名称查找需要被 Hook 的 `Class`。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -256,7 +256,6 @@ findClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2", "com.exa
 - 示例如下
 ```kotlin
 val variousClass = VariousClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2", "com.example.demo.DemoClass3")
-findClass(variousClass)
 ```
 ### hook [method]
 ```kotlin
@@ -265,8 +264,13 @@ fun Class<*>.hook(initiate: YukiHookCreater.() -> Unit)
 ```kotlin
 fun HookClass.hook(initiate: YukiHookCreater.() -> Unit)
 ```
+```kotlin
+fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit)
+```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+新增 `VariousClass` 的直接调用 `hook` 方法<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一切 Hook 的入口创建方法，Hook 方法、构造类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -290,7 +294,7 @@ Activity::class.java.hook {
 class HookParam(private val wrapper: HookParamWrapper)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能说明</b><br/><br/>
 Hook 方法、构造类的目标对象实现类。
 ### args [field]
@@ -306,7 +310,7 @@ val args: Array<Any?>
 val firstArgs: Any?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 对象 `member` 或 `constructor` 的参数对象数组第一位。
 ### lastArgs [field]
@@ -314,7 +318,7 @@ val firstArgs: Any?
 val lastArgs: Any?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 对象 `member` 或 `constructor` 的参数对象数组最后一位。
 ### instance [field]
@@ -322,7 +326,7 @@ val lastArgs: Any?
 val instance: Any
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 实例的对象。
 ### instanceClass [field]
@@ -330,7 +334,7 @@ val instance: Any
 val instanceClass: Class<*>
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 实例的类对象。
 ### method [field]
@@ -338,7 +342,7 @@ val instanceClass: Class<*>
 val method: Method
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 对象的方法。
 ### constructor [field]
@@ -346,7 +350,7 @@ val method: Method
 val constructor: Constructor
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 对象的构造方法。
 ### result [field]
@@ -354,7 +358,7 @@ val constructor: Constructor
 var result: Any?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取、设置当前 Hook 对象的 `method` 或 `constructor` 的返回值。
 ### instance [method]
@@ -362,7 +366,7 @@ var result: Any?
 inline fun <reified T> instance(): T
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 实例的对象 `T`。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -376,7 +380,7 @@ instance<Activity>().finish()
 fun args(index: Int): ArgsModifyer
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook 对象的 `method` 或 `constructor` 的参数实例化对象类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -410,7 +414,7 @@ args(index = 3).setFalse()
 fun <T> Member.invokeOriginal(vararg args: Any?): Any?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行原始 `Member`。<br/><br/>
 <b>功能实例</b><br/><br/>
@@ -424,7 +428,7 @@ member.invokeOriginal("test value")
 fun resultTrue()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置当前 Hook 对象方法的 `result` 返回值为 `true`。<br/><br/>
 ❗请确保 `result` 类型为 `Boolean`。
@@ -433,7 +437,7 @@ fun resultTrue()
 fun resultFalse()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置当前 Hook 对象方法的 `result` 返回值为 `false`。<br/><br/>
 ❗请确保 `result` 类型为 `Boolean`。
@@ -442,7 +446,7 @@ fun resultFalse()
 fun resultNull()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 ❗此方法将强制设置 Hook 对象方法的 `result` 为 `null`。
 ### ArgsModifyer [class]
@@ -450,7 +454,7 @@ fun resultNull()
 inner class ArgsModifyer(private val index: Int)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 对方法参数的修改进行实例化类。
 #### set [method]
@@ -458,7 +462,7 @@ inner class ArgsModifyer(private val index: Int)
 fun <T> set(any: T?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置方法参数的实例对象。
 #### setNull [method]
@@ -466,7 +470,7 @@ fun <T> set(any: T?)
 fun setNull()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置方法参数的实例对象为 `null`。
 #### setTrue [method]
@@ -474,7 +478,7 @@ fun setNull()
 fun setTrue()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置方法参数的实例对象为 `true`。<br/><br/>
 ❗请确保目标对象的类型是 `Boolean`。
@@ -483,7 +487,7 @@ fun setTrue()
 fun setFalse()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置方法参数的实例对象为 `false`。<br/><br/>
 ❗请确保目标对象的类型是 `Boolean`。
@@ -492,7 +496,7 @@ fun setFalse()
 object YukiHookModuleStatus
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个 Xposed 模块 Hook 状态类。
 ### isActive [method]
@@ -500,7 +504,7 @@ object YukiHookModuleStatus
 fun isActive(): Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 我们需要监听自己的 Xposed 模块是否被激活，可直接调用此方法。
 ## InjectYukiHookWithXposed [annotation]
@@ -508,7 +512,7 @@ fun isActive(): Boolean
 annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePackageName: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 标识 `YukiHookAPI` 注入 Xposed 入口的类注释。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -519,7 +523,7 @@ annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePack
 interface YukiHookXposedInitProxy
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 YukiHookAPI 的 Xposed 装载 API 调用接口。
 ### onHook [method]
@@ -527,7 +531,7 @@ YukiHookAPI 的 Xposed 装载 API 调用接口。
 fun onHook()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 Xposed API 的模块装载调用入口方法。
 ## YukiHookModulePrefs [class]
@@ -535,7 +539,7 @@ Xposed API 的模块装载调用入口方法。
 class YukiHookModulePrefs(private val context: Context?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 实现 Xposed 模块的数据存取，对接 `SharedPreferences` 和 `XSharedPreferences`。<br/><br/>
 在不同环境智能选择存取使用的对象。<br/><br/>
@@ -549,7 +553,7 @@ class YukiHookModulePrefs(private val context: Context?)
 fun name(name: String): YukiHookModulePrefs
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 自定义 Sp 存储名称。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -568,7 +572,7 @@ prefs("custom_name").getString("custom_key")
 fun getString(key: String, default: String): String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取 `String` 键值。
 ### getBoolean [method]
@@ -576,7 +580,7 @@ fun getString(key: String, default: String): String
 fun getBoolean(key: String, default: Boolean): Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取 `Boolean` 键值。
 ### getInt [method]
@@ -584,7 +588,7 @@ fun getBoolean(key: String, default: Boolean): Boolean
 fun getInt(key: String, default: Int): Int
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取 `Int` 键值。
 ### getLong [method]
@@ -592,7 +596,7 @@ fun getInt(key: String, default: Int): Int
 fun getLong(key: String, default: Long): Long
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取 `Long` 键值。
 ### getFloat [method]
@@ -600,7 +604,7 @@ fun getLong(key: String, default: Long): Long
 fun getFloat(key: String, default: Float): Float
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取 `Float` 键值。
 ### remove [method]
@@ -608,7 +612,7 @@ fun getFloat(key: String, default: Float): Float
 fun remove(key: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 移除全部包含 `key` 的存储数据。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
@@ -617,7 +621,7 @@ fun remove(key: String)
 fun putString(key: String, value: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 存储 `String` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
@@ -626,7 +630,7 @@ fun putString(key: String, value: String)
 fun putBoolean(key: String, value: Boolean)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 存储 `Boolean` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
@@ -635,7 +639,7 @@ fun putBoolean(key: String, value: Boolean)
 fun putInt(key: String, value: Int)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 存储 `Int` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
@@ -644,7 +648,7 @@ fun putInt(key: String, value: Int)
 fun putLong(key: String, value: Long)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 存储 `Long` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
@@ -653,37 +657,37 @@ fun putLong(key: String, value: Long)
 fun putFloat(key: String, value: Float)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 存储 `Float` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
 ## ComponentTypeFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个预置 Hook 类型的常量类，主要为 `Android` 相关组件的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
 详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/android/ComponentTypeFactory.kt)进行查看。
 ## GraphicsTypeFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个预置 Hook 类型的常量类，主要为 `Android` 相关 `Graphics` 的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
 详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/android/GraphicsTypeFactory.kt)进行查看。
 ## ViewTypeFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个预置 Hook 类型的常量类，主要为 `Android` 相关 `Widget` 的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
 详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/android/ViewTypeFactory.kt)进行查看。
 ## VariableTypeFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个预置 Hook 类型的常量类，主要为 `Java` 相关基本变量类型的 `Class` 内容，跟随版本更新会逐一进行增加。<br/><br/>
 详情可[点击这里](https://github.com/fankes/YukiHookAPI/blob/master/yukihookapi/src/api/kotlin/com/highcapable/yukihookapi/hook/type/java/VariableTypeFactory.kt)进行查看。
 ## LoggerFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是 `YukiHookAPI` 的日志封装类，可实现同时向 `Logcat` 和 `XposedBridge.log` 打印日志的功能。
 ### loggerD [method]
@@ -691,7 +695,7 @@ fun putFloat(key: String, value: Float)
 fun loggerD(tag: String, msg: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 向 `Logcat` 和 `XposedBridge` 打印日志，级别 `D`。<br/><br/>
 `tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
@@ -700,7 +704,7 @@ fun loggerD(tag: String, msg: String)
 fun loggerI(tag: String, msg: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 向 `Logcat` 和 `XposedBridge` 打印日志，级别 `I`。<br/><br/>
 `tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
@@ -709,7 +713,7 @@ fun loggerI(tag: String, msg: String)
 fun loggerW(tag: String, msg: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 向 `Logcat` 和 `XposedBridge` 打印日志，级别 `W`。<br/><br/>
 `tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
@@ -718,13 +722,13 @@ fun loggerW(tag: String, msg: String)
 fun loggerE(tag: String, msg: String, e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 向 `Logcat` 和 `XposedBridge` 打印日志，级别 `E`，可携带 `e` 异常信息，将打印异常堆栈。<br/><br/>
 `tag` 的默认参数为 `YukiHookAPI.Configs.debugTag`，你可以进行自定义。
 ## ReflectionFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是自定义 `Member` 和 `Class` 相关功能的查找匹配以及 `invoke` 的封装类。
 ### hasClass [field]
@@ -732,7 +736,7 @@ fun loggerE(tag: String, msg: String, e: Throwable?)
 val String.hasClass: Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 通过字符串查找类是否存在。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -749,7 +753,7 @@ if("com.example.demo.DemoClass".hasClass) {
 val Class<*>.hookClass: HookClass
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 将 `Class` 转换为 `HookClass`。
 ### normalClass [field]
@@ -757,7 +761,7 @@ val Class<*>.hookClass: HookClass
 val HookClass.normalClass: Class<*>?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 将 `HookClass` 转换为 `Class`。
 ### classOf [method]
@@ -765,7 +769,7 @@ val HookClass.normalClass: Class<*>?
 fun classOf(name: String, loader: ClassLoader?): Class<*>
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 通过字符串使用指定的 `ClassLoader` 转换为实体类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -784,86 +788,89 @@ classOf(name = "com.example.demo.DemoClass", classLoader)
 fun String.hasClass(loader: ClassLoader?): Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 通过字符串使用指定的 `ClassLoader` 查找类是否存在。
 ### hasMethod [method]
 ```kotlin
-fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>): Boolean
+fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>, returnType: Class<*>?): Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+新增 `returnType` 参数<br/><br/>
 <b>功能描述</b><br/><br/>
 查找方法是否存在。
-### obtainStaticFieldAny [method]
+### ~~obtainStaticFieldAny [method]~~
+<b>变更记录</b><br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `移除`
+### ~~obtainFieldAny [method]~~
+<b>变更记录</b><br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `移除`
+### ~~modifyStaticField [method]~~
+<b>变更记录</b><br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `移除`
+### ~~modifyField [method]~~
+<b>变更记录</b><br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `移除`
+### method [method]
 ```kotlin
-inline fun <reified T> Class<*>.obtainStaticFieldAny(name: String): T?
+fun Class<*>.method(name: String, vararg paramType: Class<*>, returnType: Class<*>?): Method?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
-<b>功能描述</b><br/><br/>
-查找并得到静态 `Field` 的实例。
-### obtainFieldAny [method]
-```kotlin
-inline fun <reified T> Class<*>.obtainFieldAny(any: Any?, name: String): T?
-```
-<b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
-<b>功能描述</b><br/><br/>
-查找并得到 `Field` 的实例。
-### modifyStaticField [method]
-```kotlin
-fun Class<*>.modifyStaticField(name: String, value: Any?)
-```
-<b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
-<b>功能描述</b><br/><br/>
-修改静态 `Field` 的实例内容。
-### modifyField [method]
-```kotlin
-fun Class<*>.modifyField(any: Any?, name: String, value: Any?)
-```
-<b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
-<b>功能描述</b><br/><br/>
-修改 `Field` 的实例内容。
-### obtainMethod [method]
-```kotlin
-fun Class<*>.obtainMethod(name: String, vararg paramType: Class<*>): Method?
-```
-<b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+~~`obtainMethod`~~ 更名为 `method`<br/><br/>
+新增 `returnType` 参数<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并得到方法。
-### obtainConstructor [method]
+### constructor [method]
 ```kotlin
-fun Class<*>.obtainConstructor(vararg paramType: Class<*>): Constructor<out Any>?
+fun Class<*>.constructor(vararg paramType: Class<*>): Constructor<out Any>?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+~~`obtainConstructor`~~ 更名为 `constructor`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并得到构造类。
-### invokeStatic [method]
+### callStatic [method]
 ```kotlin
-inline fun <reified T> Method.invokeStatic(vararg param: Any?): T?
+inline fun <reified T> Method.callStatic(vararg param: Any?): T?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+~~`invokeStatic`~~ 更名为 `callStatic`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行静态方法。
-### invokeAny [method]
+### call [method]
 ```kotlin
-inline fun <reified T> Method.invokeAny(any: Any?, vararg param: Any?): T?
+inline fun <reified T> Method.call(instance: Any?, vararg param: Any?): T?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.1` `修改`<br/><br/>
+~~`invokeAny`~~ 更名为 `call`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法。
 ## YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是 `YukiHookAPI` 相关 `lambda` 方法的封装类以及部分 API 用法。
+### configs [method]
+```kotlin
+fun YukiHookXposedInitProxy.configs(initiate: YukiHookAPI.Configs.() -> Unit): YukiHookAPI.Configs
+```
+<b>变更记录</b><br/><br/>
+`v1.0.1` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+在 `YukiHookXposedInitProxy` 中配置 `Configs`。
 ### encase [method]
 ```kotlin
 fun YukiHookXposedInitProxy.encase(initiate: PackageParam.() -> Unit)
@@ -872,7 +879,7 @@ fun YukiHookXposedInitProxy.encase(initiate: PackageParam.() -> Unit)
 fun YukiHookXposedInitProxy.encase(vararg hooker: YukiBaseHooker)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 在 `YukiHookXposedInitProxy` 中装载 `YukiHookAPI`。
 ### modulePrefs [field]
@@ -880,7 +887,7 @@ fun YukiHookXposedInitProxy.encase(vararg hooker: YukiBaseHooker)
 val Context.modulePrefs: YukiHookModulePrefs
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取模块的存取对象。
 ### modulePrefs [method]
@@ -888,7 +895,7 @@ val Context.modulePrefs: YukiHookModulePrefs
 fun Context.modulePrefs(name: String): YukiHookModulePrefs
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取模块的存取对象，可设置 `name` 为自定义 Sp 存储名称。
 ### processName [field]
@@ -896,7 +903,7 @@ fun Context.modulePrefs(name: String): YukiHookModulePrefs
 val Context.processName: String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前进程名称。
 ### isTaiChiModuleActive [field]
@@ -904,7 +911,7 @@ val Context.processName: String
 val Context.isTaiChiModuleActive: Boolean
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 判断模块是否在太极、无极中激活。
 ## YukiBaseHooker [class]
@@ -912,7 +919,7 @@ val Context.isTaiChiModuleActive: Boolean
 abstract class YukiBaseHooker : PackageParam()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `YukiHookAPI` 的子类 Hooker 实现。
 ### onHook [method]
@@ -920,7 +927,7 @@ abstract class YukiBaseHooker : PackageParam()
 fun onHook()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 子类 Hook 开始。
 ## YukiHookCreater [class]
@@ -928,7 +935,7 @@ fun onHook()
 class YukiHookCreater(private val packageParam: PackageParam, private val hookClass: HookClass)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `YukiHookAPI` 核心 Hook 实现类。
 ### thisClass [field]
@@ -936,7 +943,7 @@ class YukiHookCreater(private val packageParam: PackageParam, private val hookCl
 val thisClass: Class<*>
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到当前被 Hook 的 `Class`。<br/><br/>
 ❗不推荐直接使用，万一得不到 `Class` 对象则会无法处理异常导致崩溃。
@@ -945,7 +952,7 @@ val thisClass: Class<*>
 fun injectMember(tag: String, initiate: MemberHookCreater.() -> Unit): MemberHookCreater.Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 注入要 Hook 的方法、构造类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -968,7 +975,7 @@ injectMember(tag = "KuriharaYuki") {
 inner class MemberHookCreater(var tag: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 Hook 核心功能实现类，查找和处理需要 Hook 的方法、构造类。
 #### member [field]
@@ -976,7 +983,7 @@ Hook 核心功能实现类，查找和处理需要 Hook 的方法、构造类。
 var member: Member?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 手动指定要 Hook 的方法、构造类。<br/><br/>
 ❗并不推荐使用此方法设置目标需要 Hook 的 `Member` 对象，你可以使用 `method` 或 `constructor` 方法。<br/><br/>
@@ -995,7 +1002,7 @@ injectMember {
 fun allMethods(name: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并 Hook 当前 `Class` 中指定 `name` 的全部方法。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1014,7 +1021,7 @@ injectMember {
 fun allConstructors()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并 Hook 当前 `Class` 中的全部构造方法。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1033,7 +1040,7 @@ injectMember {
 fun method(initiate: MethodFinder.() -> Unit): MethodFinder.Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找当前 `Class` 需要 Hook 的方法。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1055,7 +1062,7 @@ injectMember {
 fun constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFinder.Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找当前 `Class` 需要 Hook 的构造方法。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1073,7 +1080,7 @@ injectMember {
 fun field(initiate: FieldFinder.() -> Unit): FieldFinder.Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找 `Field`。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1099,7 +1106,7 @@ injectMember {
 fun beforeHook(initiate: HookParam.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 在方法执行完成前 Hook。
 #### afterHook [method]
@@ -1107,7 +1114,7 @@ fun beforeHook(initiate: HookParam.() -> Unit)
 fun afterHook(initiate: HookParam.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 在方法执行完成后 Hook。
 #### replaceAny [method]
@@ -1115,7 +1122,7 @@ fun afterHook(initiate: HookParam.() -> Unit)
 fun replaceAny(initiate: HookParam.() -> Any?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 拦截并替换此方法内容，给出返回值。
 #### replaceUnit [method]
@@ -1123,7 +1130,7 @@ fun replaceAny(initiate: HookParam.() -> Any?)
 fun replaceUnit(initiate: HookParam.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 拦截并替换此方法内容，没有返回值，可以称为 `Void`。
 #### replaceTo [method]
@@ -1131,7 +1138,7 @@ fun replaceUnit(initiate: HookParam.() -> Unit)
 fun replaceTo(any: Any?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 拦截并替换方法返回值。
 #### replaceToTrue [method]
@@ -1139,7 +1146,7 @@ fun replaceTo(any: Any?)
 fun replaceToTrue()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 拦截并替换方法返回值为 `true`。<br/><br/>
 ❗确保替换方法的返回对象为 `Boolean`。
@@ -1148,7 +1155,7 @@ fun replaceToTrue()
 fun replaceToFalse()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 拦截并替换方法返回值为 `false`。<br/><br/>
 ❗确保替换方法的返回对象为 `Boolean`。
@@ -1157,7 +1164,7 @@ fun replaceToFalse()
 fun intercept()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 拦截此方法。<br/><br/>
 ❗这将会禁止此方法执行并返回 `null`。
@@ -1166,7 +1173,7 @@ fun intercept()
 inner class Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听 Hook 结果实现类。
 ##### failures [method]
@@ -1174,7 +1181,7 @@ inner class Result
 fun failures(initiate: Result.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建监听失败事件方法体。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1193,7 +1200,7 @@ injectMember {
 fun onConductFailure(initiate: (HookParam, Throwable) -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听 Hook 进行过程中发生错误的回调方法。
 ##### onHookingFailure [method]
@@ -1201,7 +1208,7 @@ fun onConductFailure(initiate: (HookParam, Throwable) -> Unit): Result
 fun onHookingFailure(initiate: (Throwable) -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听 Hook 开始时发生错误的回调方法。
 ##### onAllFailure [method]
@@ -1209,7 +1216,7 @@ fun onHookingFailure(initiate: (Throwable) -> Unit): Result
 fun onAllFailure(initiate: (Throwable) -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听全部 Hook 过程发生错误的回调方法。
 ##### ignoredConductFailure [method]
@@ -1217,7 +1224,7 @@ fun onAllFailure(initiate: (Throwable) -> Unit): Result
 fun ignoredConductFailure(): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 忽略 Hook 进行过程中发生的错误。
 ##### ignoredHookingFailure [method]
@@ -1225,7 +1232,7 @@ fun ignoredConductFailure(): Result
 fun ignoredHookingFailure(): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 忽略 Hook 开始时发生的错误。
 ##### ignoredAllFailure [method]
@@ -1233,7 +1240,7 @@ fun ignoredHookingFailure(): Result
 fun ignoredAllFailure(): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 忽略全部 Hook 过程发生的错误。
 ## MethodFinder [class]
@@ -1241,7 +1248,7 @@ fun ignoredAllFailure(): Result
 class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 查找类。
 ### name [field]
@@ -1249,7 +1256,7 @@ class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, 
 val name: String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 名称。<br/><br/>
 ❗必须设置。
@@ -1258,7 +1265,7 @@ val name: String
 var returnType: Class<*>?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 返回值，可不填写返回值，默认模糊查找并取第一个匹配的 `Method`。
 ### param [method]
@@ -1266,7 +1273,7 @@ var returnType: Class<*>?
 fun param(vararg paramType: Class<*>)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 参数。<br/><br/>
 ❗无参 `Method` 不要使用此方法。<br/><br/>
@@ -1276,7 +1283,7 @@ fun param(vararg paramType: Class<*>)
 inner class RemedyPlan
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 重查找实现类，可累计失败次数直到查找成功。
 #### method [method]
@@ -1284,7 +1291,7 @@ inner class RemedyPlan
 fun method(initiate: MethodFinder.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建需要重新查找的 `Method`。<br/><br/>
 你可以添加多个备选方法，直到成功为止，若最后依然失败，将停止查找并输出错误日志。
@@ -1293,7 +1300,7 @@ fun method(initiate: MethodFinder.() -> Unit)
 inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 查找结果实现类。
 #### result [method]
@@ -1301,7 +1308,7 @@ inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
 fun result(initiate: Result.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建监听结果事件方法体。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1320,7 +1327,7 @@ method {
 fun remedys(initiate: RemedyPlan.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建方法重查找功能。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1344,7 +1351,7 @@ method {
 fun onNoSuchMethod(initiate: (Throwable) -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听找不到方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
@@ -1353,7 +1360,7 @@ fun onNoSuchMethod(initiate: (Throwable) -> Unit): Result
 class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 查找类。
 ### param [method]
@@ -1361,7 +1368,7 @@ class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCrea
 fun param(vararg paramType: Class<*>)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 参数。<br/><br/>
 ❗无参 `Constructor` 不要使用此方法。<br/><br/>
@@ -1371,7 +1378,7 @@ fun param(vararg paramType: Class<*>)
 inner class RemedyPlan
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 重查找实现类，可累计失败次数直到查找成功。
 #### constructor [method]
@@ -1379,7 +1386,7 @@ inner class RemedyPlan
 fun constructor(initiate: ConstructorFinder.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建需要重新查找的 `Constructor`。<br/><br/>
 你可以添加多个备选构造方法，直到成功为止，若最后依然失败，将停止查找并输出错误日志。
@@ -1388,7 +1395,7 @@ fun constructor(initiate: ConstructorFinder.() -> Unit)
 inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 查找结果实现类。
 #### result [method]
@@ -1396,7 +1403,7 @@ inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
 fun result(initiate: Result.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建监听结果事件方法体。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1415,7 +1422,7 @@ constructor {
 fun remedys(initiate: RemedyPlan.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建构造方法重查找功能。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1439,7 +1446,7 @@ constructor {
 fun onNoSuchConstructor(initiate: (Throwable) -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听找不到构造方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
@@ -1448,7 +1455,7 @@ fun onNoSuchConstructor(initiate: (Throwable) -> Unit): Result
 class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
 ### classSet [field]
@@ -1456,7 +1463,7 @@ class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, p
 val classSet: Class<*>?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 需要查找的 `Field` 所在的 `Class`。<br/><br/>
 如果不填写则默认使用当前的 `hookClass`。
@@ -1465,7 +1472,7 @@ val classSet: Class<*>?
 val name: String
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 名称。<br/><br/>
 ❗必须设置。
@@ -1474,16 +1481,16 @@ val name: String
 var type: Class<*>?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 类型。<br/><br/>
-❗必须设置。
+可不填写类型，默认模糊查找并取第一个匹配的 `Field`。
 ### Result [class]
 ```kotlin
 inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找结果实现类。
 #### result [method]
@@ -1491,7 +1498,7 @@ inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
 fun result(initiate: Result.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建监听结果事件方法体。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1512,7 +1519,7 @@ field {
 fun <T> of(instance: Any?): T?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到变量实例。
 #### get [method]
@@ -1520,7 +1527,7 @@ fun <T> of(instance: Any?): T?
 fun get(instance: Any?): Instance
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到变量实例处理类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1543,7 +1550,7 @@ field {
 fun give(): Field?
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到变量本身。
 #### onNoSuchField [method]
@@ -1551,7 +1558,7 @@ fun give(): Field?
 fun onNoSuchField(initiate: (Throwable) -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听找不到变量时。
 #### Instance [class]
@@ -1559,7 +1566,7 @@ fun onNoSuchField(initiate: (Throwable) -> Unit): Result
 inner class Instance(private val instance: Any?, val self: Any?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 实例变量处理类。
 ##### set [method]
@@ -1567,7 +1574,7 @@ inner class Instance(private val instance: Any?, val self: Any?)
 fun set(any: Any?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例。
 ##### setTrue [method]
@@ -1575,7 +1582,7 @@ fun set(any: Any?)
 fun setTrue()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例为 `true`。<br/><br/>
 ❗请确保实例对象类型为 `Boolean`。
@@ -1584,7 +1591,7 @@ fun setTrue()
 fun setFalse()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例为 `false`。<br/><br/>
 ❗请确保实例对象类型为 `Boolean`。
@@ -1593,7 +1600,7 @@ fun setFalse()
 fun setNull()
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例为 `null`。
 ## HookClass
@@ -1601,7 +1608,7 @@ fun setNull()
 class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建一个当前 Hook 的 `Class` 接管类，`instance` 为实例，`name` 为实例完整包名，`throwable` 为找不到实例的时候抛出的异常。
 ## VariousClass
@@ -1609,6 +1616,6 @@ class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwa
 class VariousClass(vararg var name: String)
 ```
 <b>变更记录</b><br/><br/>
-在 `v1.0` 添加<br/><br/>
+`v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个不确定性 `Class` 类名装载器，通过 `name` 装载 `Class` 名称数组。
