@@ -1288,13 +1288,39 @@ inner class RemedyPlan
 `Method` 重查找实现类，可累计失败次数直到查找成功。
 #### method [method]
 ```kotlin
-fun method(initiate: MethodFinder.() -> Unit)
+fun method(initiate: MethodFinder.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建需要重新查找的 `Method`。<br/><br/>
 你可以添加多个备选方法，直到成功为止，若最后依然失败，将停止查找并输出错误日志。
+#### Result [class]
+```kotlin
+inner class Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.1` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`RemedyPlan` 结果实现类。
+##### onFind [method]
+```kotlin
+fun onFind(initiate: Method.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.1` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+当在 `RemedyPlan` 中找到结果时。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以方便地对重查找的 `Method` 实现 `onFind` 方法。
+- 示例如下
+```kotlin
+method {
+    // Your code here.
+}.onFind {
+    // Your code here.
+}
+```
 ### Result [class]
 ```kotlin
 inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
@@ -1390,6 +1416,32 @@ fun constructor(initiate: ConstructorFinder.() -> Unit)
 <b>功能描述</b><br/><br/>
 创建需要重新查找的 `Constructor`。<br/><br/>
 你可以添加多个备选构造方法，直到成功为止，若最后依然失败，将停止查找并输出错误日志。
+#### Result [class]
+```kotlin
+inner class Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.1` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`RemedyPlan` 结果实现类。
+##### onFind [method]
+```kotlin
+fun onFind(initiate: Constructor.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.1` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+当在 `RemedyPlan` 中找到结果时。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以方便地对重查找的 `Constructor` 实现 `onFind` 方法。
+- 示例如下
+```kotlin
+constructor {
+    // Your code here.
+}.onFind {
+    // Your code here.
+}
+```
 ### Result [class]
 ```kotlin
 inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
