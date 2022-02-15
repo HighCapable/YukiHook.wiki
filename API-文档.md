@@ -1426,7 +1426,7 @@ inner class Result
 `RemedyPlan` 结果实现类。
 ##### onFind [method]
 ```kotlin
-fun onFind(initiate: Constructor.() -> Unit)
+fun onFind(initiate: Constructor<*>.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.1` `新增`<br/><br/>
