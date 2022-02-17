@@ -1021,11 +1021,11 @@ var member: Member?
 手动指定要 Hook 的方法、构造类。<br/><br/>
 ❗并不推荐使用此方法设置目标需要 Hook 的 `Member` 对象，你可以使用 `method` 或 `constructor` 方法。<br/><br/>
 <b>功能示例</b><br/><br/>
-你可以调用 `thisClass` 来手动查询要 Hook 的方法。
+你可以调用 `instanceClass` 来手动查询要 Hook 的方法。
 - 示例如下
 ```kotlin
 injectMember {
-    member = thisClass.obtainMethod("test", StringType)
+    member = instanceClass.getMethod("test", StringType)
     beforeHook {}
     afterHook {}
 }
