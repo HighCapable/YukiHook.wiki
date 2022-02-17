@@ -809,19 +809,19 @@ fun Class<*>.hasConstructor(vararg paramType: Class<*>): Boolean
 `v1.0.2` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找构造方法是否存在。
-### [remove] ~~obtainStaticFieldAny [method]~~
+### [r] ~~obtainStaticFieldAny [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
-### [remove] ~~obtainFieldAny [method]~~
+### [r] ~~obtainFieldAny [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
-### [remove] ~~modifyStaticField [method]~~
+### [r] ~~modifyStaticField [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
-### [remove] ~~modifyField [method]~~
+### [r] ~~modifyField [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
@@ -858,13 +858,13 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 合并到 `ConstructorFinder` 方法体。<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并得到构造类。
-### [remove] ~~callStatic [method]~~
+### [r] ~~callStatic [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 ~~`invokeStatic`~~ 更名为 `callStatic`<br/><br/>
 `v1.0.2` `移除`
-### [remove] ~~call [method]~~
+### [r] ~~call [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
@@ -1671,7 +1671,7 @@ class FieldFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?,
 合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
-### [remove] ~~classSet [field]~~
+### [r] ~~classSet [field]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.2` `移除`
