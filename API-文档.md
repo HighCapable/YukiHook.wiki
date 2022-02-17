@@ -1275,7 +1275,7 @@ fun ignoredAllFailure(): Result
 忽略全部 Hook 过程发生的错误。
 ## MethodFinder [class]
 ```kotlin
-class MethodFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classInstance: Class<*>) : BaseFinder()
+class MethodFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classSet: Class<*>) : BaseFinder()
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1389,8 +1389,32 @@ fun get(instance: Any?): Instance
 `v1.0.2` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 获得 `Method` 实例处理类。<br/><br/>
+❗若你设置了 `remedys` 请使用 `wait` 回调结果方法。<br/><br/>
 <b>功能示例</b><br/><br/>
-
+你可以通过获得方法所在实例来执行方法。
+- 示例如下
+```kotlin
+method {
+    // Your code here.
+}.get(instance).call()
+```
+若当前为静态方法，你可以不设置实例。
+- 示例如下
+```kotlin
+method {
+    // Your code here.
+}.get().call()
+```
+#### wait [method]
+```kotlin
+fun wait(instance: Any?, initiate: Instance.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获得 `Method` 实例处理类，配合 `RemedyPlan` 使用。<br/><br/>
+❗若你设置了 `remedys` 必须使用此方法才能获得结果。<br/><br/>
+❗若你没有设置 `remedys` 此方法将不会被回调。
 #### remedys [method]
 ```kotlin
 fun remedys(initiate: RemedyPlan.() -> Unit): Result
@@ -1424,9 +1448,33 @@ fun onNoSuchMethod(initiate: (Throwable) -> Unit): Result
 <b>功能描述</b><br/><br/>
 监听找不到方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
+#### Instance [class]
+```kotlin
+inner class Instance(private val instance: Any?)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 实例处理类。
+##### call [method]
+```kotlin
+fun call(vararg param: Any?): Any?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法，不指定返回值类型。
+##### invoke [method]
+```kotlin
+fun <T> invoke(vararg param: Any?): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法，指定 `T` 返回值类型。
 ## ConstructorFinder [class]
 ```kotlin
-class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classInstance: Class<*>) : BaseFinder()
+class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classSet: Class<*>) : BaseFinder()
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1510,10 +1558,52 @@ fun result(initiate: Result.() -> Unit): Result
 constructor {
     // Your code here.
 }.result {
+    get().call()
     remedys {}
     onNoSuchConstructor {}
 }
 ```
+#### get [method]
+```kotlin
+fun get(): Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获得 `Constructor` 实例处理类。<br/><br/>
+❗若你设置了 `remedys` 请使用 `wait` 回调结果方法。<br/><br/>
+<b>功能示例</b><br/><br/>
+你可以通过获得方法所在实例来执行构造方法创建新的实例对象。
+- 示例如下
+```kotlin
+constructor {
+    // Your code here.
+}.get().call()
+```
+你可以 `cast` 构造方法为指定类型的实例对象。
+- 示例如下
+```kotlin
+constructor {
+    // Your code here.
+}.get().newInstance<TestClass>()
+```
+若构造方法含有参数则后方参数必填。
+- 示例如下
+```kotlin
+constructor {
+    // Your code here.
+}.get().newInstance<TestClass>("param1", "param2")
+```
+#### wait [method]
+```kotlin
+fun wait(initiate: Instance.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获得 `Constructor` 实例处理类，配合 `RemedyPlan` 使用。<br/><br/>
+❗若你设置了 `remedys` 必须使用此方法才能获得结果。<br/><br/>
+❗若你没有设置 `remedys` 此方法将不会被回调。
 #### remedys [method]
 ```kotlin
 fun remedys(initiate: RemedyPlan.() -> Unit): Result
@@ -1547,12 +1637,38 @@ fun onNoSuchConstructor(initiate: (Throwable) -> Unit): Result
 <b>功能描述</b><br/><br/>
 监听找不到构造方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
+#### Instance [class]
+```kotlin
+inner class Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 实例处理类。
+##### call [method]
+```kotlin
+fun call(vararg param: Any?): Any?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行构造方法创建目标实例，不指定目标实例类型。
+##### newInstance [method]
+```kotlin
+fun <T> newInstance(vararg param: Any?): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行构造方法创建目标实例 ，指定 `T` 目标实例类型。
 ## FieldFinder [class]
 ```kotlin
-class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
+class FieldFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classSet: Class<*>?) : BaseFinder()
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
 ### [remove] ~~classSet [field]~~
