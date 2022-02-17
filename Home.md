@@ -153,6 +153,15 @@ findClass(name = "$packageName.TestClass").hook {
     }
 }
 ```
+可不可以再简单一点呢？你还可以使用字符串类名直接创建一个 Hook。
+- 示例如下
+```kotlin
+("$packageName.TestClass").hook {
+    injectMember {
+        // Your code here.
+    }
+}
+```
 ### 异常处理
 你可以处理 Hook 过程发生的异常。
 - 示例如下
