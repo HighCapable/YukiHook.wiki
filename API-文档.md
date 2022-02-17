@@ -801,63 +801,75 @@ fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>, returnType: Cla
 新增 `returnType` 参数<br/><br/>
 <b>功能描述</b><br/><br/>
 查找方法是否存在。
-### ~~obtainStaticFieldAny [method]~~
+### hasConstructor [method]
+```kotlin
+fun Class<*>.hasConstructor(vararg paramType: Class<*>): Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+查找构造方法是否存在。
+### [remove] ~~obtainStaticFieldAny [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
-### ~~obtainFieldAny [method]~~
+### [remove] ~~obtainFieldAny [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
-### ~~modifyStaticField [method]~~
+### [remove] ~~modifyStaticField [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
-### ~~modifyField [method]~~
+### [remove] ~~modifyField [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `移除`
+### field [method]
+```kotlin
+fun Class<*>.field(initiate: FieldFinder.() -> Unit): FieldFinder.Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+查找并得到变量。
 ### method [method]
 ```kotlin
-fun Class<*>.method(name: String, vararg paramType: Class<*>, returnType: Class<*>?): Method?
+fun Class<*>.method(initiate: MethodFinder.() -> Unit): MethodFinder.Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 ~~`obtainMethod`~~ 更名为 `method`<br/><br/>
 新增 `returnType` 参数<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+合并到 `MethodFinder` 方法体。<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并得到方法。
 ### constructor [method]
 ```kotlin
-fun Class<*>.constructor(vararg paramType: Class<*>): Constructor<out Any>?
+fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFinder.Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 ~~`obtainConstructor`~~ 更名为 `constructor`<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+合并到 `ConstructorFinder` 方法体。<br/><br/>
 <b>功能描述</b><br/><br/>
 查找并得到构造类。
-### callStatic [method]
-```kotlin
-inline fun <reified T> Method.callStatic(vararg param: Any?): T?
-```
+### [remove] ~~callStatic [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 ~~`invokeStatic`~~ 更名为 `callStatic`<br/><br/>
-<b>功能描述</b><br/><br/>
-执行静态方法。
-### call [method]
-```kotlin
-inline fun <reified T> Method.call(instance: Any?, vararg param: Any?): T?
-```
+`v1.0.2` `移除`
+### [remove] ~~call [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 ~~`invokeAny`~~ 更名为 `call`<br/><br/>
-<b>功能描述</b><br/><br/>
-执行方法。
+`v1.0.2` `移除`
 ## YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -938,12 +950,14 @@ class YukiHookCreater(private val packageParam: PackageParam, private val hookCl
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `YukiHookAPI` 核心 Hook 实现类。
-### thisClass [field]
+### instanceClass [field]
 ```kotlin
-val thisClass: Class<*>
+val instanceClass: Class<*>
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+~~`thisClass`~~ 更名为 `instanceClass`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到当前被 Hook 的 `Class`。<br/><br/>
 ❗不推荐直接使用，万一得不到 `Class` 对象则会无法处理异常导致崩溃。
@@ -1077,12 +1091,12 @@ injectMember {
 ```
 #### field [method]
 ```kotlin
-fun field(initiate: FieldFinder.() -> Unit): FieldFinder.Result
+fun HookParam.field(initiate: FieldFinder.() -> Unit): FieldFinder.Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
-查找 `Field`。<br/><br/>
+使用当前 `hookClass` 查找并得到 `Field`。<br/><br/>
 <b>功能示例</b><br/><br/>
 你可参考 [FieldFinder](#fieldfinder-class) 查看详细用法。
 - 示例如下
@@ -1101,6 +1115,22 @@ injectMember {
     }
 }
 ```
+#### method [method]
+```kotlin
+fun HookParam.method(initiate: MethodFinder.() -> Unit): MethodFinder.Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `添加`<br/><br/>
+<b>功能描述</b><br/><br/>
+使用当前 `hookClass` 查找并得到方法。
+#### constructor [method]
+```kotlin
+fun HookParam.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFinder.Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `添加`<br/><br/>
+<b>功能描述</b><br/><br/>
+使用当前 `hookClass` 查找并得到构造方法。
 #### beforeHook [method]
 ```kotlin
 fun beforeHook(initiate: HookParam.() -> Unit)
@@ -1245,10 +1275,12 @@ fun ignoredAllFailure(): Result
 忽略全部 Hook 过程发生的错误。
 ## MethodFinder [class]
 ```kotlin
-class MethodFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
+class MethodFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classInstance: Class<*>) : BaseFinder()
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 查找类。
 ### name [field]
@@ -1344,10 +1376,21 @@ fun result(initiate: Result.() -> Unit): Result
 method {
     // Your code here.
 }.result {
+    get(instance).call()
     remedys {}
     onNoSuchMethod {}
 }
 ```
+#### get [method]
+```kotlin
+fun get(instance: Any?): Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.2` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获得 `Method` 实例处理类。<br/><br/>
+<b>功能示例</b><br/><br/>
+
 #### remedys [method]
 ```kotlin
 fun remedys(initiate: RemedyPlan.() -> Unit): Result
@@ -1383,10 +1426,12 @@ fun onNoSuchMethod(initiate: (Throwable) -> Unit): Result
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
 ## ConstructorFinder [class]
 ```kotlin
-class ConstructorFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, private val hookClass: Class<*>?)
+class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classInstance: Class<*>) : BaseFinder()
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 查找类。
 ### param [method]
@@ -1510,15 +1555,10 @@ class FieldFinder(private val hookInstance: YukiHookCreater.MemberHookCreater, p
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 查找类。
-### classSet [field]
-```kotlin
-val classSet: Class<*>?
-```
+### [remove] ~~classSet [field]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
-<b>功能描述</b><br/><br/>
-需要查找的 `Field` 所在的 `Class`。<br/><br/>
-如果不填写则默认使用当前的 `hookClass`。
+`v1.0.2` `移除`
 ### name [field]
 ```kotlin
 val name: String
