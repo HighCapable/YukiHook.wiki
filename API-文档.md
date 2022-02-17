@@ -259,18 +259,23 @@ val variousClass = VariousClass("com.example.demo.DemoClass1", "com.example.demo
 ```
 ### hook [method]
 ```kotlin
+fun String.hook(initiate: YukiHookCreater.() -> Unit)
+```
+```kotlin
 fun Class<*>.hook(initiate: YukiHookCreater.() -> Unit)
 ```
 ```kotlin
-fun HookClass.hook(initiate: YukiHookCreater.() -> Unit)
+fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit)
 ```
 ```kotlin
-fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit)
+fun HookClass.hook(initiate: YukiHookCreater.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 新增 `VariousClass` 的直接调用 `hook` 方法<br/><br/>
+`v1.0.2` `修改`<br/><br/>
+新增 `String` 的直接调用 `hook` 方法<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一切 Hook 的入口创建方法，Hook 方法、构造类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -279,6 +284,13 @@ fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit)
 - 示例如下
 ```kotlin
 findClass(name = "com.example.demo.DemoClass").hook {
+    // Your code here.
+}
+```
+通过字符串类名得到 `HookClass` 实例进行创建。
+- 示例如下
+```kotlin
+("com.example.demo.DemoClass").hook {
     // Your code here.
 }
 ```
