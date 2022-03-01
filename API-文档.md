@@ -1501,6 +1501,15 @@ fun onNoSuchMethod(initiate: (Throwable) -> Unit): Result
 <b>功能描述</b><br/><br/>
 监听找不到方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
+#### ignoredError [method]
+```kotlin
+fun ignoredError(): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略任何错误发出的警告。<br/><br/>
+若 `isNotIgnoredHookingFailure` 为 `false` 则自动忽略。
 #### Instance [class]
 ```kotlin
 inner class Instance(private val instance: Any?)
@@ -1690,6 +1699,15 @@ fun onNoSuchConstructor(initiate: (Throwable) -> Unit): Result
 <b>功能描述</b><br/><br/>
 监听找不到构造方法时。<br/><br/>
 只会返回第一次的错误信息，不会返回 `RemedyPlan` 的错误信息。
+#### ignoredError [method]
+```kotlin
+fun ignoredError(): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略任何错误发出的警告。<br/><br/>
+若 `isNotIgnoredHookingFailure` 为 `false` 则自动忽略。
 #### Instance [class]
 ```kotlin
 inner class Instance
@@ -1822,6 +1840,15 @@ fun onNoSuchField(initiate: (Throwable) -> Unit): Result
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听找不到变量时。
+#### ignoredError [method]
+```kotlin
+fun ignoredError(): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略任何错误发出的警告。<br/><br/>
+若 `isNotIgnoredHookingFailure` 为 `false` 则自动忽略。
 #### Instance [class]
 ```kotlin
 inner class Instance(private val instance: Any?, val self: Any?)
