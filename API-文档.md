@@ -259,16 +259,16 @@ val variousClass = VariousClass("com.example.demo.DemoClass1", "com.example.demo
 ```
 ### hook [method]
 ```kotlin
-fun String.hook(initiate: YukiHookCreater.() -> Unit)
+fun String.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 ```kotlin
-fun Class<*>.hook(initiate: YukiHookCreater.() -> Unit)
+fun Class<*>.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 ```kotlin
-fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit)
+fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 ```kotlin
-fun HookClass.hook(initiate: YukiHookCreater.() -> Unit)
+fun HookClass.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -276,6 +276,8 @@ fun HookClass.hook(initiate: YukiHookCreater.() -> Unit)
 新增 `VariousClass` 的直接调用 `hook` 方法<br/><br/>
 `v1.0.2` `修改`<br/><br/>
 新增 `String` 的直接调用 `hook` 方法<br/><br/>
+`v1.0.3` `修改`<br/><br/>
+新增 `YukiHookCreater.Result` 返回值<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一切 Hook 的入口创建方法，Hook 方法、构造类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1259,7 +1261,7 @@ fun onHookingFailure(initiate: (Throwable) -> Unit): Result
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
-监听 Hook 开始时发生错误的回调方法。
+监听 Hook 开始时发生的错误的回调方法。
 ##### onAllFailure [method]
 ```kotlin
 fun onAllFailure(initiate: (Throwable) -> Unit): Result
@@ -1292,6 +1294,38 @@ fun ignoredAllFailure(): Result
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 忽略全部 Hook 过程发生的错误。
+### Result [class]
+```kotlin
+inner class Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+监听全部 Hook 结果实现类。
+#### failures [method]
+```kotlin
+fun failures(initiate: Result.() -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+创建监听失败事件方法体。
+#### onHookClassNotFoundFailure [method]
+```kotlin
+fun onHookClassNotFoundFailure(initiate: (Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 `hookClass` 找不到时发生错误的回调方法。
+#### ignoredHookClassNotFoundFailure [method]
+```kotlin
+fun ignoredHookClassNotFoundFailure(): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.3` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略 `hookClass` 找不到时出现的错误。
 ## MethodFinder [class]
 ```kotlin
 class MethodFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classSet: Class<*>) : BaseFinder()
