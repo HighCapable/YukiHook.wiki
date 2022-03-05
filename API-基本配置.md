@@ -57,7 +57,7 @@ class CustomHooker : YukiBaseHooker() {
     }
 }
 ```
-❗你无需在继承于 `YukiBaseHooker` 的 `onHook` 方法中重新调用 `encase`，这是错误的，你应该直接开始编写你的 Hook 代码。
+❗你无需再继承于 `YukiBaseHooker` 的 `onHook` 方法中重新调用 `encase`，这是错误的，你应该直接开始编写你的 Hook 代码。
 - 示例如下
 ```kotlin
 class CustomHooker : YukiBaseHooker() {
