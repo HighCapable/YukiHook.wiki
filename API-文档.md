@@ -19,6 +19,22 @@ object YukiHookAPI
 `v1.0` `添加`<br/><br/>
 <b>功能说明</b><br/><br/>
 这是 `YukiHookAPI` 的 API 调用总类，Hook 相关功能的开始、Hook 相关功能的配置都在这里。
+### API_VERSION_NAME [field]
+```kotlin
+const val API_VERSION_NAME: String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.4` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 `YukiHookAPI` 的版本。
+### API_VERSION_CODE [field]
+```kotlin
+const val API_VERSION_CODE: Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.4` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 `YukiHookAPI` 的版本号。
 ### Configs [object]
 ```kotlin
 object Configs
