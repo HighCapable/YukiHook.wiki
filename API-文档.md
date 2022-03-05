@@ -43,6 +43,16 @@ var isDebug: Boolean
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 默认为开启状态，开启后模块将会向 `Logcat` 和 `XposedBridge.log` 打印详细的 Hook 日志，关闭后仅会打印 `E` 级别的日志。
+#### isAllowPrintingLogs [field]
+```kotlin
+var isAllowPrintingLogs: Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.4` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+是否启用调试日志的输出功能。<br/><br/>
+❗关闭后将会停用 `YukiHookAPI` 对全部日志的输出。<br/><br/>
+但是不影响当你手动调用日志方法输出日志。
 ### configs [method]
 ```kotlin
 fun configs(initiate: Configs.() -> Unit)
@@ -812,6 +822,14 @@ fun String.hasClass(loader: ClassLoader?): Boolean
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 通过字符串使用指定的 `ClassLoader` 查找类是否存在。
+### hasField [method]
+```kotlin
+fun Class<*>.hasField(name: String, type: Class<*>?): Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.4` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+查找变量是否存在。
 ### hasMethod [method]
 ```kotlin
 fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>, returnType: Class<*>?): Boolean
