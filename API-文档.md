@@ -546,6 +546,24 @@ object YukiHookModuleStatus
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个 Xposed 模块 Hook 状态类。
+### executorName [field]
+```kotlin
+val executorName: String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 框架的名称。<br/><br/>
+模块未激活会返回 `unknown`，获取过程发生错误会返回 `invalid`。
+### executorVersion [field]
+```kotlin
+val executorVersion: Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 框架的版本。<br/><br/>
+模块未激活会返回 `-1`。
 ### isActive [method]
 ```kotlin
 fun isActive(): Boolean
