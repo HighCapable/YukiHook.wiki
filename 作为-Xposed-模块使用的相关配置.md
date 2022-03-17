@@ -38,7 +38,7 @@ annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePack
 ```
 You set the customize module package name to "com.example.demo",please check for yourself if it is correct
 ```
-## YukiHookXposedInitProxy 接口
+## YukiHookXposedInitProxy 接口2
 ```kotlin
 interface YukiHookXposedInitProxy {
 
