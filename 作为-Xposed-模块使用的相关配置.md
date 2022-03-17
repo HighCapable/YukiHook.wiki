@@ -42,6 +42,8 @@ You set the customize module package name to "com.example.demo",please check for
 ```kotlin
 interface YukiHookXposedInitProxy {
 
+    fun onInit()
+
     fun onHook()
 }
 ```
