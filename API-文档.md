@@ -95,7 +95,7 @@ var isEnableModulePrefsCache: Boolean
 `v1.0.5` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 是否启用 `YukiHookModulePrefs` 的键值缓存功能。<br/><br/>
-为防止内存复用过高问题 - 此功能默认启用。<br/><br/>
+为防止内存复用过高问题，此功能默认启用。<br/><br/>
 你可以手动在 `YukiHookModulePrefs` 中自由开启和关闭缓存功能以及清除缓存。
 ### configs [method]
 ```kotlin
@@ -106,17 +106,39 @@ fun configs(initiate: Configs.() -> Unit)
 <b>功能描述</b><br/><br/>
 对 `Configs` 类实现了一个 `lambda` 方法体，你可以轻松的调用它进行配置。<br/><br/>
 <b>功能示例</b><br/><br/>
-你可以在 `HookEntryClass` 的 `onHook` 方法中调用 `configs` 方法完成对 API 的功能配置，实时生效。
+你可以在 `HookEntryClass` 的 `onInit` 方法中调用 `configs` 方法完成对 API 的功能配置，实时生效。
 - 示例如下
 ```kotlin
 class HookEntryClass : YukiHookXposedInitProxy {
 
-    override fun onHook() {
+    override fun onInit() {
         YukiHookAPI.configs {
             debugTag = "YukiHookAPI"
             isDebug = true
+            isAllowPrintingLogs = true
+            isEnableModulePrefsCache = true
         }
-        // Your another code here.
+    }
+
+    override fun onHook() {
+        // Your code here.
+    }
+}
+```
+若觉得上面的写法不美观，你还可以写得更加简洁。
+- 示例如下
+```kotlin
+class HookEntryClass : YukiHookXposedInitProxy {
+
+    override fun onInit() = configs {
+        debugTag = "YukiHookAPI"
+        isDebug = true
+        isAllowPrintingLogs = true
+        isEnableModulePrefsCache = true
+    }
+
+    override fun onHook() {
+        // Your code here.
     }
 }
 ```
@@ -125,10 +147,15 @@ class HookEntryClass : YukiHookXposedInitProxy {
 ```kotlin
 class HookEntryClass : YukiHookXposedInitProxy {
 
-    override fun onHook() {
+    override fun onInit() {
         YukiHookAPI.Configs.debugTag = "YukiHookAPI"
         YukiHookAPI.Configs.isDebug = true
-        // Your another code here.
+        YukiHookAPI.Configs.isAllowPrintingLogs = true
+        YukiHookAPI.Configs.isEnableModulePrefsCache = true
+    }
+
+    override fun onHook() {
+        // Your code here.
     }
 }
 ```
@@ -619,6 +646,16 @@ interface YukiHookXposedInitProxy
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 YukiHookAPI 的 Xposed 装载 API 调用接口。
+### onInit [method]
+```kotlin
+fun onInit()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+配置 `YukiHookAPI.Configs` 的初始化方法。<br/><br/>
+❗在这里只能进行初始化配置，不能进行 Hook 操作。<br/><br/>
+此方法可选，你也可以选择不对 `YukiHookAPI.Configs` 进行配置。
 ### onHook [method]
 ```kotlin
 fun onHook()
@@ -660,6 +697,16 @@ modulePrefs("custom_name").getString("custom_key")
 ```kotlin
 prefs("custom_name").getString("custom_key")
 ```
+### direct [method]
+```kotlin
+fun direct(): YukiHookModulePrefs
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略缓存直接读取键值。<br/><br/>
+无论是否开启 `YukiHookAPI.Configs.isEnableModulePrefsCache`。<br/><br/>
+仅在 `XSharedPreferences` 下生效。
 ### getString [method]
 ```kotlin
 fun getString(key: String, default: String): String
@@ -754,6 +801,16 @@ fun putFloat(key: String, value: Float)
 <b>功能描述</b><br/><br/>
 存储 `Float` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
+### clearCache [method]
+```kotlin
+fun clearCache()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+无论是否开启 `YukiHookAPI.Configs.isEnableModulePrefsCache`。<br/><br/>
+调用此方法将清除当前存储的全部键值缓存。<br/><br/>
+下次将从 `XSharedPreferences` 重新读取。
 ## ComponentTypeFactory [kt]
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
