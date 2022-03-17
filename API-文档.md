@@ -87,6 +87,16 @@ var isAllowPrintingLogs: Boolean
 是否启用调试日志的输出功能。<br/><br/>
 ❗关闭后将会停用 `YukiHookAPI` 对全部日志的输出。<br/><br/>
 但是不影响当你手动调用日志方法输出日志。
+#### isEnableModulePrefsCache [field]
+```kotlin
+var isEnableModulePrefsCache: Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+是否启用 `YukiHookModulePrefs` 的键值缓存功能。<br/><br/>
+为防止内存复用过高问题 - 此功能默认启用。<br/><br/>
+你可以手动在 `YukiHookModulePrefs` 中自由开启和关闭缓存功能以及清除缓存。
 ### configs [method]
 ```kotlin
 fun configs(initiate: Configs.() -> Unit)
