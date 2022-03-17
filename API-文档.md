@@ -1364,12 +1364,14 @@ inner class Result
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听 Hook 结果实现类。
-##### failures [method]
+##### result [method]
 ```kotlin
-fun failures(initiate: Result.() -> Unit): Result
+fun result(initiate: Result.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
+`v1.0.5` `修改`<br/><br/>
+~~`failures`~~ 修改为 `result`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建监听失败事件方法体。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -1378,11 +1380,27 @@ fun failures(initiate: Result.() -> Unit): Result
 ```kotlin
 injectMember {
     // Your code here.
-}.failures {
+}.result {
     ignoredConductFailure()
     onHookingFailure {}
 }
 ```
+##### by [method]
+```kotlin
+fun by(initiate: () -> Boolean): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加执行 Hook 需要满足的条件，不满足条件将直接停止 Hook。
+##### onNoSuchMemberFailure [method]
+```kotlin
+fun onNoSuchMemberFailure(initiate: (Throwable) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 `member` 不存在发生错误的回调方法。
 ##### onConductFailure [method]
 ```kotlin
 fun onConductFailure(initiate: (HookParam, Throwable) -> Unit): Result
@@ -1407,6 +1425,14 @@ fun onAllFailure(initiate: (Throwable) -> Unit): Result
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听全部 Hook 过程发生错误的回调方法。
+##### ignoredNoSuchMemberFailure [method]
+```kotlin
+fun ignoredNoSuchMemberFailure(): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+忽略 `member` 不存在发生的错误。
 ##### ignoredConductFailure [method]
 ```kotlin
 fun ignoredConductFailure(): Result
@@ -1439,14 +1465,24 @@ inner class Result
 `v1.0.3` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 监听全部 Hook 结果实现类。
-#### failures [method]
+#### result [method]
 ```kotlin
-fun failures(initiate: Result.() -> Unit): Result
+fun result(initiate: Result.() -> Unit): Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.3` `新增`<br/><br/>
+`v1.0.5` `修改`<br/><br/>
+~~`failures`~~ 修改为 `result`<br/><br/>
 <b>功能描述</b><br/><br/>
-创建监听失败事件方法体。
+创建监听事件方法体。
+#### by [method]
+```kotlin
+fun by(initiate: () -> Boolean): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加执行 Hook 需要满足的条件，不满足条件将直接停止 Hook。
 #### onHookClassNotFoundFailure [method]
 ```kotlin
 fun onHookClassNotFoundFailure(initiate: (Throwable) -> Unit): Result
