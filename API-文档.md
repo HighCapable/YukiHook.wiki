@@ -35,6 +35,24 @@ const val API_VERSION_CODE: Int
 `v1.0.4` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 `YukiHookAPI` 的版本号。
+### executorName [field]
+```kotlin
+val executorName: String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 框架的名称。<br/><br/>
+无法获取会返回 `unknown`，`XposedBridge` 不存在会返回 `invalid`。
+### executorVersion [field]
+```kotlin
+val executorVersion: Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.5` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 框架的版本。<br/><br/>
+无法获取会返回 `-1`。
 ### Configs [object]
 ```kotlin
 object Configs
