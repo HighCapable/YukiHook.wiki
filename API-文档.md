@@ -1035,7 +1035,7 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 这是 `YukiHookAPI` 相关 `lambda` 方法的封装类以及部分 API 用法。
 ### configs [method]
 ```kotlin
-fun YukiHookXposedInitProxy.configs(initiate: YukiHookAPI.Configs.() -> Unit): YukiHookAPI.Configs
+fun YukiHookXposedInitProxy.configs(initiate: YukiHookAPI.Configs.() -> Unit)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.1` `新增`<br/><br/>
