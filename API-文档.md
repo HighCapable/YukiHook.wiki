@@ -622,7 +622,7 @@ val executorVersion: Int
 ### [d] ~~isActive [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
-`v1.0.56` `作废` 请使用 `isModuleActive`、`isXposedModuleActive` 或 `isTaiChiModuleActive`
+`v1.0.6` `作废` 请使用 `isModuleActive`、`isXposedModuleActive` 或 `isTaiChiModuleActive`
 ## InjectYukiHookWithXposed [annotation]
 ```kotlin
 annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePackageName: String)
@@ -1077,7 +1077,7 @@ val Context.processName: String
 val Context.isModuleActive: Boolean
 ```
 <b>变更记录</b><br/><br/>
-`v1.0.56` `新增`<br/><br/>
+`v1.0.6` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 判断模块是否在 Xposed 或太极、无极中激活。
 ### isXposedModuleActive [field]
@@ -1085,7 +1085,7 @@ val Context.isModuleActive: Boolean
 val Any?.isXposedModuleActive: Boolean
 ```
 <b>变更记录</b><br/><br/>
-`v1.0.56` `新增`<br/><br/>
+`v1.0.6` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 仅判断模块是否在 Xposed 中激活。
 ### isTaiChiModuleActive [field]
