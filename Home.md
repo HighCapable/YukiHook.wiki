@@ -207,14 +207,13 @@ override fun onHook() = encase {
 }
 ```
 ### 判断自身激活状态
-你可以使用 `YukiHookModuleStatus.isActive` 方法直接在模块中判断自身是否被激活。
+你可以使用 `isXposedModuleActive` 方法直接在模块中判断自身是否被激活。
 - 示例如下
 ```kotlin
-if(YukiHookModuleStatus.isActive()) {
+if(isXposedModuleActive) {
     // Your code here.
 }
 ```
-若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#yukihookmodulestatus-class)进行查看。<br/><br/>
 由于一些特殊原因，在太极中的模块无法使用标准方法检测激活状态。<br/><br/>
 此时你可以在 `Activity` 中使用 `isTaiChiModuleActive` 判断自身是否被激活。
 - 示例如下
@@ -223,7 +222,15 @@ if(isTaiChiModuleActive) {
     // Your code here.
 }
 ```
-若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#istaichimoduleactive-field)进行查看。<br/><br/>
+若你想使用两者得兼的判断方案，`YukiHookAPI` 同样为你封装了方便的方式。<br/><br/>
+此时你可以在 `Activity` 中使用 `isModuleActive` 判断自身是否在 Xposed 或太极中被激活。
+- 示例如下
+```kotlin
+if(isModuleActive) {
+    // Your code here.
+}
+```
+若要了解更多可[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3#yukihookmodulestatus-class)进行查看。<br/><br/>
 ❗除了提供标准 API 的 Hook 框架之外，其它情况下模块可能都将无法判断自己是否被激活。<br/><br/>
 至此，你就完成了对 `YukiHookAPI` 方法的基本使用和认识，有关 API 相关的详细用法，你可以[点击这里](https://github.com/fankes/YukiHookAPI/wiki/API-%E6%96%87%E6%A1%A3)继续阅读。
 ## 作为 Hook API 使用
