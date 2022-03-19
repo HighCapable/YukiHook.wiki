@@ -619,14 +619,10 @@ val executorVersion: Int
 <b>功能描述</b><br/><br/>
 获取当前 Hook 框架的版本。<br/><br/>
 模块未激活会返回 `-1`。
-### isActive [method]
-```kotlin
-fun isActive(): Boolean
-```
+### [d] ~~isActive [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
-<b>功能描述</b><br/><br/>
-我们需要监听自己的 Xposed 模块是否被激活，可直接调用此方法。
+`v1.0.56` `作废` 请使用 `isModuleActive`、`isXposedModuleActive` 或 `isTaiChiModuleActive`
 ## InjectYukiHookWithXposed [annotation]
 ```kotlin
 annotation class InjectYukiHookWithXposed(val sourcePath: String, val modulePackageName: String)
@@ -1076,6 +1072,22 @@ val Context.processName: String
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前进程名称。
+### isModuleActive [field]
+```kotlin
+val Context.isModuleActive: Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.56` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+判断模块是否在 Xposed 或太极、无极中激活。
+### isXposedModuleActive [field]
+```kotlin
+val Any?.isXposedModuleActive: Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.56` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+仅判断模块是否在 Xposed 中激活。
 ### isTaiChiModuleActive [field]
 ```kotlin
 val Context.isTaiChiModuleActive: Boolean
@@ -1083,7 +1095,7 @@ val Context.isTaiChiModuleActive: Boolean
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
-判断模块是否在太极、无极中激活。
+仅判断模块是否在太极、无极中激活。
 ## YukiBaseHooker [class]
 ```kotlin
 abstract class YukiBaseHooker : PackageParam()
