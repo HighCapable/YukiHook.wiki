@@ -42,7 +42,8 @@ dependencies {
     ksp 'com.highcapable.yukihookapi:ksp-xposed:<version>'
 }
 ```
-当前 `YukiHookAPI` 发布的 `version` 可在 `README.md` 中找到。
+当前 `YukiHookAPI` 发布的 `version` 可在 `README.md` 中找到。<br/>
+❗`api` 与 `ksp-xposed` 依赖的版本必须一一对应，否则将会造成版本不匹配错误。
 ## 作为 Xposed 模块使用
 在你的 `AndroidManifest.xml` 中添加基础代码。
 - 示例如下
