@@ -673,6 +673,7 @@ class YukiHookModulePrefs(private val context: Context?)
 使用 LSPosed 环境请在 `AndroidManifests.xml` 中将 `xposedminversion` 最低设置为 `93`。<br/><br/>
 详见 [New XSharedPreferences](https://github.com/LSPosed/LSPosed/wiki/New-XSharedPreferences#for-the-module)。<br/><br/>
 未使用 LSPosed 环境请将你的模块 `API` 降至 `26` 以下，`YukiHookAPI` 将会尝试使用 `makeWorldReadable` 但仍有可能不成功。<br/><br/>
+太极请参阅 [文件权限/配置/XSharedPreference](https://taichi.cool/zh/doc/for-xposed-dev.html#%E6%96%87%E4%BB%B6%E6%9D%83%E9%99%90-%E9%85%8D%E7%BD%AE-xsharedpreference)。<br/><br/>
 ❗当你在 Xposed 模块中存取数据的时候 `context` 必须不能是空的。
 ### name [method]
 ```kotlin
@@ -1986,6 +1987,70 @@ fun <T> of(instance: Any?): T?
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到变量实例。
+#### ofInt [method]
+```kotlin
+fun ofInt(instance: Any?): Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Int 实例。
+#### ofLong [method]
+```kotlin
+fun ofLong(instance: Any?): Long
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Long 实例。
+#### ofShort [method]
+```kotlin
+fun ofShort(instance: Any?): Short
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Short 实例。
+#### ofDouble [method]
+```kotlin
+fun ofDouble(instance: Any?): Double
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Double 实例。
+#### ofFloat [method]
+```kotlin
+fun ofFloat(instance: Any?): Float
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Float 实例。
+#### ofString [method]
+```kotlin
+fun ofString(instance: Any?): String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 String 实例。
+#### ofBoolean [method]
+```kotlin
+fun ofBoolean(instance: Any?): Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Boolean 实例。
+#### ofAny [method]
+```kotlin
+fun ofAny(instance: Any?): Any
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Any 实例。
 #### get [method]
 ```kotlin
 fun get(instance: Any?): Instance
