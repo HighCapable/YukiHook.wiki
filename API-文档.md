@@ -463,6 +463,22 @@ var result: Any?
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取、设置当前 Hook 对象的 `method` 或 `constructor` 的返回值。
+### firstArgs [method]
+```kotlin
+inline fun <reified T> firstArgs(): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 对象 [method] or [constructor] 的参数对象数组第一位 `T`。
+### lastArgs [method]
+```kotlin
+inline fun <reified T> lastArgs(): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook 对象 [method] or [constructor] 的参数对象数组最后一位 `T`。
 ### instance [method]
 ```kotlin
 inline fun <reified T> instance(): T
@@ -559,6 +575,70 @@ inner class ArgsModifyer(private val index: Int)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 对方法参数的修改进行实例化类。
+#### of [method]
+```kotlin
+fun <T> of(): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 `T`。
+#### ofInt [method]
+```kotlin
+fun ofInt(): Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Int。
+#### ofLong [method]
+```kotlin
+fun ofLong(): Long
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Long。
+#### ofShort [method]
+```kotlin
+fun ofShort(): Short
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Short。
+#### ofDouble [method]
+```kotlin
+fun ofDouble(): Double
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Double。
+#### ofFloat [method]
+```kotlin
+fun ofFloat(): Float
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Float。
+#### ofString [method]
+```kotlin
+fun ofString(): String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 String。
+#### ofBoolean [method]
+```kotlin
+fun ofBoolean(): Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.66` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Boolean。
 #### set [method]
 ```kotlin
 fun <T> set(any: T?)
