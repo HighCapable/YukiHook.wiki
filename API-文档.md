@@ -1727,7 +1727,7 @@ fun callInt(vararg param: Any?): Int
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 Int 返回值类型。
+执行方法，指定 Int 返回值类型。
 ##### callLong [method]
 ```kotlin
 fun callLong(vararg param: Any?): Long
@@ -1735,7 +1735,7 @@ fun callLong(vararg param: Any?): Long
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 Long 返回值类型。
+执行方法，指定 Long 返回值类型。
 ##### callShort [method]
 ```kotlin
 fun callShort(vararg param: Any?): Short
@@ -1743,7 +1743,7 @@ fun callShort(vararg param: Any?): Short
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 Short 返回值类型。
+执行方法，指定 Short 返回值类型。
 ##### callDouble [method]
 ```kotlin
 fun callDouble(vararg param: Any?): Double
@@ -1751,7 +1751,7 @@ fun callDouble(vararg param: Any?): Double
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 Double 返回值类型。
+执行方法，指定 Double 返回值类型。
 ##### callFloat [method]
 ```kotlin
 fun callFloat(vararg param: Any?): Float
@@ -1759,7 +1759,7 @@ fun callFloat(vararg param: Any?): Float
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 Float 返回值类型。
+执行方法，指定 Float 返回值类型。
 ##### callString [method]
 ```kotlin
 fun callString(vararg param: Any?): String
@@ -1767,7 +1767,7 @@ fun callString(vararg param: Any?): String
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 String 返回值类型。
+执行方法，指定 String 返回值类型。
 ##### callBoolean [method]
 ```kotlin
 fun callBoolean(vararg param: Any?): Boolean
@@ -1775,7 +1775,7 @@ fun callBoolean(vararg param: Any?): Boolean
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-执行方法 - 指定 Boolean 返回值类型。
+执行方法，指定 Boolean 返回值类型。
 ## ConstructorFinder [class]
 ```kotlin
 class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classSet: Class<*>) : BaseFinder()
