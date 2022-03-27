@@ -1087,30 +1087,44 @@ fun String.hasClass(loader: ClassLoader?): Boolean
 通过字符串使用指定的 `ClassLoader` 查找类是否存在。
 ### hasField [method]
 ```kotlin
-fun Class<*>.hasField(name: String, type: Class<*>?): Boolean
+fun Class<*>.hasField(initiate: FieldFinder.() -> Unit): Boolean
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.4` `新增`<br/><br/>
+`v1.0.67` `修改`<br/><br/>
+合并到 `FieldFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找变量是否存在。
 ### hasMethod [method]
 ```kotlin
-fun Class<*>.hasMethod(name: String, vararg paramType: Class<*>, returnType: Class<*>?): Boolean
+fun Class<*>.hasMethod(initiate: MethodFinder.() -> Unit): Boolean
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.1` `修改`<br/><br/>
 新增 `returnType` 参数<br/><br/>
+`v1.0.67` `修改`<br/><br/>
+合并到 `MethodFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找方法是否存在。
 ### hasConstructor [method]
 ```kotlin
-fun Class<*>.hasConstructor(vararg paramType: Class<*>): Boolean
+fun Class<*>.hasConstructor(initiate: ConstructorFinder.() -> Unit): Boolean
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.2` `新增`<br/><br/>
+`v1.0.67` `修改`<br/><br/>
+合并到 `ConstructorFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 查找构造方法是否存在。
+### hasModifiers [method]
+```kotlin
+fun Member.hasModifiers(initiate: ModifierRules.() -> Unit): Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+查询 `Member` 中匹配的描述符。
 ### [r] ~~obtainStaticFieldAny [method]~~
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1671,13 +1685,23 @@ class MethodFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?
 `Method` 查找类。
 ### name [field]
 ```kotlin
-val name: String
+var name: String
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 名称。<br/><br/>
 ❗必须设置。
+### paramCount [field]
+```kotlin
+var paramCount: Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 参数个数。<br/><br/>
+你可以不使用 `param` 指定参数类型而是仅使用此变量指定参数个数。<br/><br/>
+若参数个数小于零则忽略并使用 `param`。
 ### returnType [field]
 ```kotlin
 var returnType: Class<*>?
@@ -1686,6 +1710,15 @@ var returnType: Class<*>?
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 返回值，可不填写返回值，默认模糊查找并取第一个匹配的 `Method`。
+### modifiers [method]
+```kotlin
+fun modifiers(initiate: ModifierRules.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 筛选条件。<br/><br/>
+可不设置筛选条件，默认模糊查找并取第一个匹配的 `Method`。
 ### param [method]
 ```kotlin
 fun param(vararg paramType: Class<*>)
@@ -1694,8 +1727,9 @@ fun param(vararg paramType: Class<*>)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 参数。<br/><br/>
+如果同时使用了 `paramCount` 则 `paramTypes` 的数量必须与 `paramCount` 完全匹配。<br/><br/>
 ❗无参 `Method` 不要使用此方法。<br/><br/>
-❗有参 `Method` 必须使用此方法设定参数。
+❗有参 `Method` 必须使用此方法设定参数或使用 `paramCount` 指定个数。
 ### RemedyPlan [class]
 ```kotlin
 inner class RemedyPlan
@@ -1741,7 +1775,7 @@ method {
 ```
 ### Result [class]
 ```kotlin
-inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
+inner class Result(internal val isNoSuch: Boolean, private val e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1933,6 +1967,25 @@ class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCre
 合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 查找类。
+### paramCount [field]
+```kotlin
+var paramCount: Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 参数个数。<br/><br/>
+你可以不使用 `param` 指定参数类型而是仅使用此变量指定参数个数。<br/><br/>
+若参数个数小于零则忽略并使用 `param`。
+### modifiers [method]
+```kotlin
+fun modifiers(initiate: ModifierRules.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Constructor` 筛选条件。<br/><br/>
+可不设置筛选条件，默认模糊查找并取第一个匹配的 `Constructor`。
 ### param [method]
 ```kotlin
 fun param(vararg paramType: Class<*>)
@@ -1941,8 +1994,9 @@ fun param(vararg paramType: Class<*>)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 参数。<br/><br/>
+如果同时使用了 `paramCount` 则 `paramTypes` 的数量必须与 `paramCount` 完全匹配。<br/><br/>
 ❗无参 `Constructor` 不要使用此方法。<br/><br/>
-❗有参 `Constructor` 必须使用此方法设定参数。
+❗有参 `Constructor` 必须使用此方法设定参数或使用 `paramCount` 指定个数。
 ### RemedyPlan [class]
 ```kotlin
 inner class RemedyPlan
@@ -1988,7 +2042,7 @@ constructor {
 ```
 ### Result [class]
 ```kotlin
-inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
+inner class Result(internal val isNoSuch: Boolean, private val e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -2153,9 +2207,18 @@ var type: Class<*>?
 <b>功能描述</b><br/><br/>
 `Field` 类型。<br/><br/>
 可不填写类型，默认模糊查找并取第一个匹配的 `Field`。
+### modifiers [method]
+```kotlin
+fun modifiers(initiate: ModifierRules.() -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 筛选条件。<br/><br/>
+可不设置筛选条件，默认模糊查找并取第一个匹配的 `Field`。
 ### Result [class]
 ```kotlin
-inner class Result(private val isNoSuch: Boolean, private val e: Throwable?)
+inner class Result(internal val isNoSuch: Boolean, private val e: Throwable?)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
