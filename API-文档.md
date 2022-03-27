@@ -2407,8 +2407,6 @@ fun setNull()
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例为 `null`。
-
-
 ## ModifierRules [class]
 ```kotlin
 class ModifierRules
