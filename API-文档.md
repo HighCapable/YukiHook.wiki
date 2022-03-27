@@ -1825,6 +1825,14 @@ method {
     // Your code here.
 }.get().call()
 ```
+#### give [method]
+```kotlin
+fun give(): Method?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法本身。
 #### wait [method]
 ```kotlin
 fun wait(instance: Any?, initiate: Instance.() -> Unit)
@@ -2099,6 +2107,14 @@ constructor {
     // Your code here.
 }.get().newInstance<TestClass>("param1", "param2")
 ```
+#### give [method]
+```kotlin
+fun give(): Constructor<*>?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到构造方法本身。
 #### wait [method]
 ```kotlin
 fun wait(initiate: Instance.() -> Unit)
