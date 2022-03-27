@@ -786,7 +786,7 @@ fun direct(): YukiHookModulePrefs
 仅在 `XSharedPreferences` 下生效。
 ### getString [method]
 ```kotlin
-fun getString(key: String, default: String): String
+fun getString(key: String, value: String): String
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -794,7 +794,7 @@ fun getString(key: String, default: String): String
 获取 `String` 键值。
 ### getBoolean [method]
 ```kotlin
-fun getBoolean(key: String, default: Boolean): Boolean
+fun getBoolean(key: String, value: Boolean): Boolean
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -802,7 +802,7 @@ fun getBoolean(key: String, default: Boolean): Boolean
 获取 `Boolean` 键值。
 ### getInt [method]
 ```kotlin
-fun getInt(key: String, default: Int): Int
+fun getInt(key: String, value: Int): Int
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -810,7 +810,7 @@ fun getInt(key: String, default: Int): Int
 获取 `Int` 键值。
 ### getLong [method]
 ```kotlin
-fun getLong(key: String, default: Long): Long
+fun getLong(key: String, value: Long): Long
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -818,7 +818,7 @@ fun getLong(key: String, default: Long): Long
 获取 `Long` 键值。
 ### getFloat [method]
 ```kotlin
-fun getFloat(key: String, default: Float): Float
+fun getFloat(key: String, value: Float): Float
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -832,6 +832,15 @@ fun remove(key: String)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 移除全部包含 `key` 的存储数据。<br/><br/>
+❗在 `XSharedPreferences` 环境下只读，无法使用。
+### remove [method]
+```kotlin
+inline fun <reified T> remove(prefs: PrefsData<T>)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+移除 `PrefsData.key` 的存储数据。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
 ### putString [method]
 ```kotlin
@@ -878,6 +887,22 @@ fun putFloat(key: String, value: Float)
 <b>功能描述</b><br/><br/>
 存储 `Float` 键值。<br/><br/>
 ❗在 `XSharedPreferences` 环境下只读，无法使用。
+### get [method]
+```kotlin
+inline fun <reified T> get(prefs: PrefsData<T>, value: T): T
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+智能获取指定类型的键值。
+### put [method]
+```kotlin
+inline fun <reified T> put(prefs: PrefsData<T>, value: T)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+智能存储指定类型的键值。
 ### clearCache [method]
 ```kotlin
 fun clearCache()
@@ -885,9 +910,19 @@ fun clearCache()
 <b>变更记录</b><br/><br/>
 `v1.0.5` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
+清除 `XSharedPreferences` 中缓存的键值数据。<br/><br/>
 无论是否开启 `YukiHookAPI.Configs.isEnableModulePrefsCache`。<br/><br/>
 调用此方法将清除当前存储的全部键值缓存。<br/><br/>
 下次将从 `XSharedPreferences` 重新读取。
+## PrefsData [class]
+```kotlin
+data class PrefsData<T>(var key: String, var value: T)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+键值对存储构造类。<br/><br/>
+这个类是对 `YukiHookModulePrefs` 的一个扩展用法。
 ## ComponentTypeFactory [kt]
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
