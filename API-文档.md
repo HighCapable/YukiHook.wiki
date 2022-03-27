@@ -2191,7 +2191,7 @@ class FieldFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?,
 `v1.0.2` `移除`
 ### name [field]
 ```kotlin
-val name: String
+var name: String
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -2407,7 +2407,119 @@ fun setNull()
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例为 `null`。
-## HookClass
+
+
+## ModifierRules [class]
+```kotlin
+class ModifierRules
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+这是一个 `Member` 描述符定义类。<br/><br/>
+可对 R8 混淆后的 `Member` 进行更加详细的定位。
+### asPublic
+```kotlin
+fun asPublic()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 public。
+### asPrivate
+```kotlin
+fun asPrivate()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 private。
+### asProtected
+```kotlin
+fun asProtected()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 protected。
+### asStatic
+```kotlin
+fun asStatic()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 static。<br/><br/>
+对于任意的静态 `Member` 可添加此描述进行确定。<br/><br/>
+特别注意 Kotlin -> Jvm 后的 object 类中的方法并不是静态的。
+### asFinal
+```kotlin
+fun asFinal()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 final。<br/><br/>
+在 Kotlin -> Jvm 后没有 open 标识的 `Member` 和没有任何关联的 `Member` 都将为 final。
+### asSynchronized
+```kotlin
+fun asSynchronized()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 synchronized。
+### asVolatile
+```kotlin
+fun asVolatile()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 volatile。
+### asTransient
+```kotlin
+fun asTransient()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 transient。
+### asNative
+```kotlin
+fun asNative()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 native。<br/><br/>
+对于任意 JNI 对接的 `Member` 可添加此描述进行确定。
+### asInterface
+```kotlin
+fun asInterface()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 interface。
+### asAbstract
+```kotlin
+fun asAbstract()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 abstract。<br/><br/>
+对于任意的抽象 `Member` 可添加此描述进行确定。
+### asStrict
+```kotlin
+fun asStrict()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.67` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+添加描述 `Member` 类型包含 strict。
+## HookClass [class]
 ```kotlin
 class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwable?)
 ```
@@ -2415,7 +2527,7 @@ class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwa
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 创建一个当前 Hook 的 `Class` 接管类，`instance` 为实例，`name` 为实例完整包名，`throwable` 为找不到实例的时候抛出的异常。
-## VariousClass
+## VariousClass [class]
 ```kotlin
 class VariousClass(vararg var name: String)
 ```
