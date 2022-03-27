@@ -2423,7 +2423,7 @@ fun asPublic()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 public。
+添加描述 `Member` 类型包含 `public`。
 ### asPrivate
 ```kotlin
 fun asPrivate()
@@ -2431,7 +2431,7 @@ fun asPrivate()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 private。
+添加描述 `Member` 类型包含 `private`。
 ### asProtected
 ```kotlin
 fun asProtected()
@@ -2439,7 +2439,7 @@ fun asProtected()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 protected。
+添加描述 `Member` 类型包含 `protected`。
 ### asStatic
 ```kotlin
 fun asStatic()
@@ -2447,9 +2447,9 @@ fun asStatic()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 static。<br/><br/>
+添加描述 `Member` 类型包含 `static`。<br/><br/>
 对于任意的静态 `Member` 可添加此描述进行确定。<br/><br/>
-特别注意 Kotlin -> Jvm 后的 object 类中的方法并不是静态的。
+特别注意 Kotlin -> Jvm 后的 `object` 类中的方法并不是静态的。
 ### asFinal
 ```kotlin
 fun asFinal()
@@ -2457,8 +2457,8 @@ fun asFinal()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 final。<br/><br/>
-在 Kotlin -> Jvm 后没有 open 标识的 `Member` 和没有任何关联的 `Member` 都将为 final。
+添加描述 `Member` 类型包含 `final`。<br/><br/>
+在 Kotlin -> Jvm 后没有 `open` 标识的 `Member` 和没有任何关联的 `Member` 都将为 `final`。
 ### asSynchronized
 ```kotlin
 fun asSynchronized()
@@ -2466,7 +2466,7 @@ fun asSynchronized()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 synchronized。
+添加描述 `Member` 类型包含 `synchronized`。
 ### asVolatile
 ```kotlin
 fun asVolatile()
@@ -2474,7 +2474,7 @@ fun asVolatile()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 volatile。
+添加描述 `Member` 类型包含 `volatile`。
 ### asTransient
 ```kotlin
 fun asTransient()
@@ -2482,7 +2482,7 @@ fun asTransient()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 transient。
+添加描述 `Member` 类型包含 `transient`。
 ### asNative
 ```kotlin
 fun asNative()
@@ -2490,7 +2490,7 @@ fun asNative()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 native。<br/><br/>
+添加描述 `Member` 类型包含 `native`。<br/><br/>
 对于任意 JNI 对接的 `Member` 可添加此描述进行确定。
 ### asInterface
 ```kotlin
@@ -2499,7 +2499,7 @@ fun asInterface()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 interface。
+添加描述 `Member` 类型包含 `interface`。
 ### asAbstract
 ```kotlin
 fun asAbstract()
@@ -2507,7 +2507,7 @@ fun asAbstract()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 abstract。<br/><br/>
+添加描述 `Member` 类型包含 `abstract`。<br/><br/>
 对于任意的抽象 `Member` 可添加此描述进行确定。
 ### asStrict
 ```kotlin
@@ -2516,7 +2516,7 @@ fun asStrict()
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-添加描述 `Member` 类型包含 strict。
+添加描述 `Member` 类型包含 `strict`。
 ## HookClass [class]
 ```kotlin
 class HookClass(var instance: Class<*>?, var name: String, var throwable: Throwable?)
