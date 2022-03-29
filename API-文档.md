@@ -575,70 +575,118 @@ inner class ArgsModifyer(private val index: Int)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 对方法参数的修改进行实例化类。
-#### of [method]
+#### cast [method]
 ```kotlin
-fun <T> of(): T?
+fun <T> cast(): T?
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`of`~~ 为 `cast`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 `T`。
-#### ofInt [method]
+#### byte [method]
 ```kotlin
-fun ofInt(): Int
+fun byte(): Byte?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Byte。
+#### int [method]
+```kotlin
+fun int(): Int
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofInt`~~ 为 `int`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 Int。
-#### ofLong [method]
+#### long [method]
 ```kotlin
-fun ofLong(): Long
+fun long(): Long
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofLong`~~ 为 `long`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 Long。
-#### ofShort [method]
+#### short [method]
 ```kotlin
-fun ofShort(): Short
+fun short(): Short
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofShort`~~ 为 `short`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 Short。
-#### ofDouble [method]
+#### double [method]
 ```kotlin
-fun ofDouble(): Double
+fun double(): Double
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofDouble`~~ 为 `double`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 Double。
-#### ofFloat [method]
+#### float [method]
 ```kotlin
-fun ofFloat(): Float
+fun float(): Float
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofFloat`~~ 为 `float`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 Float。
-#### ofString [method]
+#### string [method]
 ```kotlin
-fun ofString(): String
+fun string(): String
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofString`~~ 为 `string`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 String。
-#### ofBoolean [method]
+#### char [method]
 ```kotlin
-fun ofBoolean(): Boolean
+fun char(): Char
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Char。
+#### boolean [method]
+```kotlin
+fun boolean(): Boolean
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.66` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofBoolean`~~ 为 `boolean`<br/><br/>
 <b>功能描述</b><br/><br/>
 得到方法参数的实例对象 Boolean。
+#### array [method]
+```kotlin
+inline fun <reified T> array(): Array<T>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 Array。
+#### list [method]
+```kotlin
+inline fun <reified T> list(): List<T>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到方法参数的实例对象 List。
 #### set [method]
 ```kotlin
 fun <T> set(any: T?)
@@ -1909,62 +1957,108 @@ fun <T> invoke(vararg param: Any?): T?
 `v1.0.2` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 `T` 返回值类型。
-##### callInt [method]
+##### byte [method]
 ```kotlin
-fun callInt(vararg param: Any?): Int
+fun byte(vararg param: Any?): Byte?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法，指定 Byte 返回值类型。
+##### int [method]
+```kotlin
+fun int(vararg param: Any?): Int
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callInt`~~ 为 `int`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 Int 返回值类型。
-##### callLong [method]
+##### long [method]
 ```kotlin
-fun callLong(vararg param: Any?): Long
+fun long(vararg param: Any?): Long
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callLong`~~ 为 `long`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 Long 返回值类型。
-##### callShort [method]
+##### short [method]
 ```kotlin
-fun callShort(vararg param: Any?): Short
+fun short(vararg param: Any?): Short
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callShort`~~ 为 `short`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 Short 返回值类型。
-##### callDouble [method]
+##### double [method]
 ```kotlin
-fun callDouble(vararg param: Any?): Double
+fun double(vararg param: Any?): Double
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callDouble`~~ 为 `double`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 Double 返回值类型。
-##### callFloat [method]
+##### float [method]
 ```kotlin
-fun callFloat(vararg param: Any?): Float
+fun float(vararg param: Any?): Float
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callFloat`~~ 为 `float`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 Float 返回值类型。
-##### callString [method]
+##### string [method]
 ```kotlin
-fun callString(vararg param: Any?): String
+fun string(vararg param: Any?): String
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callString`~~ 为 `string`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 String 返回值类型。
-##### callBoolean [method]
+##### char [method]
 ```kotlin
-fun callBoolean(vararg param: Any?): Boolean
+fun char(vararg param: Any?): Char
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法，指定 Char 返回值类型。
+##### boolean [method]
+```kotlin
+fun boolean(vararg param: Any?): Boolean
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`callBoolean`~~ 为 `boolean`<br/><br/>
 <b>功能描述</b><br/><br/>
 执行方法，指定 Boolean 返回值类型。
+#### array [method]
+```kotlin
+inline fun <reified T> array(vararg param: Any?): Array<T>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法，指定 Array 返回值类型。
+#### list [method]
+```kotlin
+inline fun <reified T> list(vararg param: Any?): List<T>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+执行方法，指定 List 返回值类型。
 ## ConstructorFinder [class]
 ```kotlin
 class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?, override val classSet: Class<*>) : BaseFinder()
@@ -2256,83 +2350,13 @@ field {
     // Your code here.
 }.result {
     get(instance).set("something")
-    of<String>(instance)
+    get(instance).string()
+    get(instance).cast<CustomClass>()
+    get().boolean()
     give()
     onNoSuchField {}
 }
 ```
-#### of [method]
-```kotlin
-fun <T> of(instance: Any?): T?
-```
-<b>变更记录</b><br/><br/>
-`v1.0` `添加`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量实例。
-#### ofInt [method]
-```kotlin
-fun ofInt(instance: Any?): Int
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Int 实例。
-#### ofLong [method]
-```kotlin
-fun ofLong(instance: Any?): Long
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Long 实例。
-#### ofShort [method]
-```kotlin
-fun ofShort(instance: Any?): Short
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Short 实例。
-#### ofDouble [method]
-```kotlin
-fun ofDouble(instance: Any?): Double
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Double 实例。
-#### ofFloat [method]
-```kotlin
-fun ofFloat(instance: Any?): Float
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Float 实例。
-#### ofString [method]
-```kotlin
-fun ofString(instance: Any?): String
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 String 实例。
-#### ofBoolean [method]
-```kotlin
-fun ofBoolean(instance: Any?): Boolean
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Boolean 实例。
-#### ofAny [method]
-```kotlin
-fun ofAny(instance: Any?): Any
-```
-<b>变更记录</b><br/><br/>
-`v1.0.65` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-得到变量 Any 实例。
 #### get [method]
 ```kotlin
 fun get(instance: Any?): Instance
@@ -2389,6 +2413,137 @@ inner class Instance(private val instance: Any?, val self: Any?)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 实例变量处理类。
+##### cast [method]
+```kotlin
+fun <T> cast(): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0` `添加`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`of`~~ 为 `cast`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量实例。
+##### byte [method]
+```kotlin
+fun byte(): Byte?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Byte 实例。
+##### int [method]
+```kotlin
+fun int(): Int
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofInt`~~ 为 `int`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Int 实例。
+##### long [method]
+```kotlin
+fun long(): Long
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofLong`~~ 为 `long`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Long 实例。
+##### short [method]
+```kotlin
+fun short(): Short
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofShort`~~ 为 `short`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Short 实例。
+##### double [method]
+```kotlin
+fun double(): Double
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofDouble`~~ 为 `double`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Double 实例。
+##### float [method]
+```kotlin
+fun float(): Float
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofFloat`~~ 为 `float`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Float 实例。
+##### string [method]
+```kotlin
+fun string(): String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofString`~~ 为 `string`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 String 实例。
+##### char [method]
+```kotlin
+fun char(): Char
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Char 实例。
+##### boolean [method]
+```kotlin
+fun boolean(): Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofBoolean`~~ 为 `boolean`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Boolean 实例。
+##### any [method]
+```kotlin
+fun any(): Any?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.65` `新增`<br/><br/>
+`v1.0.68` `修改`<br/><br/>
+修改 ~~`ofAny`~~ 为 `any`<br/><br/>
+移动方法到 `Instance`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Any 实例。
+##### array [method]
+```kotlin
+inline fun <reified T> array(): Array<T>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 Array 实例。
+##### list [method]
+```kotlin
+inline fun <reified T> list(): List<T>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到变量 List 实例。
 ##### set [method]
 ```kotlin
 fun set(any: Any?)
