@@ -108,7 +108,7 @@ var isEnableMemberCache: Boolean
 为防止 `Member` 复用过高造成的系统 GC 问题，此功能默认启用。<br/><br/>
 启用后会缓存已经找到的 `Class`、`Method`、`Constructor`、`Field`。<br/><br/>
 缓存的 `Member` 都将处于 `MemberCacheStore` 的全局静态实例中。<br/><br/>
-推荐使用 `MethodFinder`、`ConstructorFinder`、`ieldFinder` 来获取 `Member`。<br/><br/>
+推荐使用 `MethodFinder`、`ConstructorFinder`、`FieldFinder` 来获取 `Member`。<br/><br/>
 除非缓存的 `Member` 发生了混淆的问题，例如使用 R8 混淆后的 APP 的目标 `Member`，否则建议启用。
 ### configs [method]
 ```kotlin
