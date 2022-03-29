@@ -97,6 +97,19 @@ var isEnableModulePrefsCache: Boolean
 是否启用 `YukiHookModulePrefs` 的键值缓存功能。<br/><br/>
 为防止内存复用过高问题，此功能默认启用。<br/><br/>
 你可以手动在 `YukiHookModulePrefs` 中自由开启和关闭缓存功能以及清除缓存。
+#### isEnableMemberCache [field]
+```kotlin
+var isEnableMemberCache: Boolean
+```
+<b>变更记录</b><br/><br/>
+`v1.0.68` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+是否启用 `Member` 缓存功能。<br/><br/>
+为防止 `Member` 复用过高造成的系统 GC 问题，此功能默认启用。<br/><br/>
+启用后会缓存已经找到的 `Class`、`Method`、`Constructor`、`Field`。<br/><br/>
+缓存的 `Member` 都将处于 `MemberCacheStore` 的全局静态实例中。<br/><br/>
+推荐使用 `MethodFinder`、`ConstructorFinder`、`ieldFinder` 来获取 `Member`。<br/><br/>
+除非缓存的 `Member` 发生了混淆的问题，例如使用 R8 混淆后的 APP 的目标 `Member`，否则建议启用。
 ### configs [method]
 ```kotlin
 fun configs(initiate: Configs.() -> Unit)
@@ -117,6 +130,7 @@ class HookEntryClass : YukiHookXposedInitProxy {
             isDebug = true
             isAllowPrintingLogs = true
             isEnableModulePrefsCache = true
+            isEnableMemberCache = true
         }
     }
 
@@ -135,6 +149,7 @@ class HookEntryClass : YukiHookXposedInitProxy {
         isDebug = true
         isAllowPrintingLogs = true
         isEnableModulePrefsCache = true
+        isEnableMemberCache = true
     }
 
     override fun onHook() {
@@ -152,6 +167,7 @@ class HookEntryClass : YukiHookXposedInitProxy {
         YukiHookAPI.Configs.isDebug = true
         YukiHookAPI.Configs.isAllowPrintingLogs = true
         YukiHookAPI.Configs.isEnableModulePrefsCache = true
+        YukiHookAPI.Configs.isEnableMemberCache = true
     }
 
     override fun onHook() {
