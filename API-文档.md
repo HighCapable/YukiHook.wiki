@@ -441,7 +441,7 @@ YourClass.hook(isUseAppClassLoader = false) {
 ```
 ## HookParam [class]
 ```kotlin
-class HookParam(private val wrapper: HookParamWrapper)
+class HookParam(private​ ​val​ ​createrInstance​:​ ​YukiHookCreater​, private val wrapper: HookParamWrapper)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
