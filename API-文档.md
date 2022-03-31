@@ -245,6 +245,15 @@ val isFirstApplication: Boolean
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 获取当前 Hook APP 是否为第一个 `Application`。
+### mainProcessName [field]
+```kotlin
+val mainProcessName: String
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取当前 Hook APP 的主进程名称。<br/><br/>
+其对应的就是 `packageName`。
 ### prefs [field]
 ```kotlin
 val prefs: YukiHookModulePrefs
@@ -272,6 +281,17 @@ fun loadApp(name: String, hooker: YukiBaseHooker)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 装载并 Hook 指定包名的 APP，`name` 为 APP 的包名，后方的两个参数一个可作为 `lambda` 方法体使用，一个可以直接装载子 Hooker。
+### withProcess [method]
+```kotlin
+fun withProcess(name: String, initiate: PackageParam.() -> Unit)
+```
+```kotlin
+fun withProcess(name: String, hooker: YukiBaseHooker)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+装载并 Hook APP 的指定进程，`name` 为 APP 的进程名称，后方的两个参数一个可作为 `lambda` 方法体使用，一个可以直接装载子 Hooker。
 ### loadHooker [method]
 ```kotlin
 fun loadHooker(hooker: YukiBaseHooker)
