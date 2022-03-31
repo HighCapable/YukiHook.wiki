@@ -356,16 +356,16 @@ val variousClass = VariousClass("com.example.demo.DemoClass1", "com.example.demo
 ```
 ### hook [method]
 ```kotlin
-fun String.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
+fun String.hook(isUseAppClassLoader: Boolean, initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 ```kotlin
-fun Class<*>.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
+fun Class<*>.hook(isUseAppClassLoader: Boolean, initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 ```kotlin
-fun VariousClass.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
+fun VariousClass.hook(isUseAppClassLoader: Boolean, initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 ```kotlin
-fun HookClass.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
+fun HookClass.hook(isUseAppClassLoader: Boolean, initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -375,6 +375,8 @@ fun HookClass.hook(initiate: YukiHookCreater.() -> Unit): YukiHookCreater.Result
 新增 `String` 的直接调用 `hook` 方法<br/><br/>
 `v1.0.3` `修改`<br/><br/>
 新增 `YukiHookCreater.Result` 返回值<br/><br/>
+`v1.0.7` `修改`<br/><br/>
+新增 `isUseAppClassLoader` 参数<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一切 Hook 的入口创建方法，Hook 方法、构造类。<br/><br/>
 <b>功能示例</b><br/><br/>
@@ -404,6 +406,16 @@ Activity::class.java.hook {
 - 示例如下
 ```kotlin
 VariousClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2").hook {
+    // Your code here.
+}
+```
+以下是关于 Hook 目标 Class 的一个特殊情况说明。<br/><br/>
+若你 Hook 的 `Class` 实例的 `ClassLoader` 并不是当前的 `appClassLoader`，那么你需要做一下小的调整。<br/><br/>
+在 `hook` 方法中加入 `isUseAppClassLoader = false`，这样，你的 `Class` 就不会被重新绑定到 `appClassLoader` 了。<br/><br/>
+此方案适用于目标 `Class` 无法在当前 `appClassLoader` 中被得到但可以得到 `Class` 实例的情况。
+- 示例如下
+```kotlin
+YourClass.hook(isUseAppClassLoader = false) {
     // Your code here.
 }
 ```
@@ -446,7 +458,8 @@ val instance: Any
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
-获取当前 Hook 实例的对象。
+获取当前 Hook 实例的对象。<br/><br/>
+❗如果你当前 Hook 的对象是一个静态，那么它将不存在实例的对象。
 ### instanceClass [field]
 ```kotlin
 val instanceClass: Class<*>
