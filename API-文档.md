@@ -1285,7 +1285,7 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 `v1.0.2` `移除`
 ### allMethods [method]
 ```kotlin
-fun Class<*>.allMethods(callback: (Int, Method) -> Unit)
+fun Class<*>.allMethods(callback: (index: Int, method: Method) -> Unit)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
@@ -1293,7 +1293,7 @@ fun Class<*>.allMethods(callback: (Int, Method) -> Unit)
 遍历当前类中的所有方法。
 ### allConstructors [method]
 ```kotlin
-fun Class<*>.allConstructors(callback: (Int, Constructor<*>) -> Unit)
+fun Class<*>.allConstructors(callback: (index: Int, constructor: Constructor<*>) -> Unit)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
@@ -1301,7 +1301,7 @@ fun Class<*>.allConstructors(callback: (Int, Constructor<*>) -> Unit)
 遍历当前类中的所有构造方法。
 ### allFields [method]
 ```kotlin
-fun Class<*>.allFields(callback: (Int, Field) -> Unit)
+fun Class<*>.allFields(callback: (index: Int, field: Field) -> Unit)
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
@@ -1778,6 +1778,14 @@ fun by(initiate: () -> Boolean): Result
 `v1.0.5` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 添加执行 Hook 需要满足的条件，不满足条件将直接停止 Hook。
+#### onPrepareHook [method]
+```kotlin
+fun onPrepareHook(initiate: () -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 `hookClass` 存在时准备开始 Hook 的操作。
 #### onHookClassNotFoundFailure [method]
 ```kotlin
 fun onHookClassNotFoundFailure(initiate: (Throwable) -> Unit): Result
