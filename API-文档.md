@@ -1283,6 +1283,30 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 `v1.0.1` `修改`<br/><br/>
 ~~`invokeAny`~~ 更名为 `call`<br/><br/>
 `v1.0.2` `移除`
+### allMethods [method]
+```kotlin
+fun Class<*>.allMethods(callback: (Int, Method) -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+遍历当前类中的所有方法。
+### allConstructors [method]
+```kotlin
+fun Class<*>.allConstructors(callback: (Int, Constructor<*>) -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+遍历当前类中的所有构造方法。
+### allFields [method]
+```kotlin
+fun Class<*>.allFields(callback: (Int, Field) -> Unit)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+遍历当前类中的所有构造变量。
 ## YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1780,14 +1804,6 @@ class MethodFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?
 合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 查找类。
-### index [field]
-```kotlin
-var index: Int
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-`Method` 在当前类中的位置。
 ### name [field]
 ```kotlin
 var name: String
@@ -1817,22 +1833,6 @@ var returnType: Class<*>?
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 返回值，可不填写返回值，默认模糊查找并取第一个匹配的 `Method`。
-### firstIndex [method]
-```kotlin
-fun firstIndex()
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-设置 `Method` 在当前类中的位置为首位。
-### lastIndex [method]
-```kotlin
-fun lastIndex()
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-设置 `Method` 在当前类中的位置为末位。
 ### modifiers [method]
 ```kotlin
 fun modifiers(initiate: ModifierRules.() -> Unit)
@@ -2144,14 +2144,6 @@ class ConstructorFinder(override val hookInstance: YukiHookCreater.MemberHookCre
 合并到 `BaseFinder`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 查找类。
-### index [field]
-```kotlin
-var index: Int
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-`Constructor` 在当前类中的位置。
 ### paramCount [field]
 ```kotlin
 var paramCount: Int
@@ -2162,22 +2154,6 @@ var paramCount: Int
 `Constructor` 参数个数。<br/><br/>
 你可以不使用 `param` 指定参数类型而是仅使用此变量指定参数个数。<br/><br/>
 若参数个数小于零则忽略并使用 `param`。
-### firstIndex [method]
-```kotlin
-fun firstIndex()
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-设置 `Constructor` 在当前类中的位置为首位。
-### lastIndex [method]
-```kotlin
-fun lastIndex()
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-设置 `Constructor` 在当前类中的位置为末位。
 ### modifiers [method]
 ```kotlin
 fun modifiers(initiate: ModifierRules.() -> Unit)
@@ -2398,14 +2374,6 @@ class FieldFinder(override val hookInstance: YukiHookCreater.MemberHookCreater?,
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
 `v1.0.2` `移除`
-### index [field]
-```kotlin
-var index: Int
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-`Field` 在当前类中的位置。
 ### name [field]
 ```kotlin
 var name: String
@@ -2426,22 +2394,6 @@ var type: Class<*>?
 <b>功能描述</b><br/><br/>
 `Field` 类型。<br/><br/>
 可不填写类型，默认模糊查找并取第一个匹配的 `Field`。
-### firstIndex [method]
-```kotlin
-fun firstIndex()
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-设置 `Field` 在当前类中的位置为首位。
-### lastIndex [method]
-```kotlin
-fun lastIndex()
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-设置 `Field` 在当前类中的位置为末位。
 ### modifiers [method]
 ```kotlin
 fun modifiers(initiate: ModifierRules.() -> Unit)
