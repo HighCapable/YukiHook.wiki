@@ -1306,7 +1306,7 @@ fun Class<*>.allFields(callback: (Int, Field) -> Unit)
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-遍历当前类中的所有构造变量。
+遍历当前类中的所有变量。
 ## YukiHookFactory [kt]
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
