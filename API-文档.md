@@ -2754,6 +2754,64 @@ fun setNull()
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 设置变量实例为 `null`。
+## BaseFinder.IndexTypeCondition [class]
+```kotlin
+inner class IndexTypeCondition(private val type: IndexConfigType)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+字节码下标筛选实现类。
+### index [method]
+```kotlin
+fun index(num: Int)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+设置下标。<br/><br/>
+若 `index` 小于零则为倒序，此时可以使用 `IndexTypeConditionSort.reverse` 方法实现。<br/><br/>
+可使用 `IndexTypeConditionSort.first` 和 `IndexTypeConditionSort.last` 设置首位和末位筛选条件。
+### index [method]
+```kotlin
+fun index(): IndexTypeConditionSort
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+得到下标。
+#### IndexTypeConditionSort [class]
+```kotlin
+inner class IndexTypeConditionSort
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+字节码下标排序实现类。
+##### first [method]
+```kotlin
+fun first()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+设置满足条件的第一个。
+##### last [method]
+```kotlin
+fun last()
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+设置满足条件的最后一个。
+##### reverse [method]
+```kotlin
+fun reverse(num: Int)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+设置倒序下标。
 ## ModifierRules [class]
 ```kotlin
 class ModifierRules
@@ -2880,7 +2938,7 @@ class VariousClass(vararg var name: String)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个不确定性 `Class` 类名装载器，通过 `name` 装载 `Class` 名称数组。
-### get
+### get [method]
 ```kotlin
 fun get(loader: ClassLoader? = null): Class<*>
 ```
