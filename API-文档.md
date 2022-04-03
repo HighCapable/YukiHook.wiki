@@ -1676,8 +1676,10 @@ fun result(initiate: Result.() -> Unit): Result
 injectMember {
     // Your code here.
 }.result {
+    onHooked {}
     ignoredConductFailure()
     onHookingFailure {}
+    // ...
 }
 ```
 ##### by [method]
@@ -1688,6 +1690,15 @@ fun by(initiate: () -> Boolean): Result
 `v1.0.5` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 添加执行 Hook 需要满足的条件，不满足条件将直接停止 Hook。
+##### onHooked [method]
+```kotlin
+fun onHooked(initiate: (Member) -> Unit): Result
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+监听 `member` Hook 成功的回调方法。<br/><br/>
+在首次 Hook 成功后回调。
 ##### onNoSuchMemberFailure [method]
 ```kotlin
 fun onNoSuchMemberFailure(initiate: (Throwable) -> Unit): Result
