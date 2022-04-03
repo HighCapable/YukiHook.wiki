@@ -1292,7 +1292,7 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 `v1.0.2` `移除`
 ### current [method]
 ```kotlin
-fun Any.current(): CurrentClass
+inline fun <reified T : Any> T.current(initiate: CurrentClass.() -> Unit): T
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
