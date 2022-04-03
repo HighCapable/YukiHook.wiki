@@ -176,6 +176,7 @@ injectMember {
     onConductFailure { param, throwable -> }
     // 处理全部异常
     onAllFailure {}
+    // ...
 }
 ```
 你还可以处理查找方法时的异常。
@@ -185,6 +186,27 @@ method {
     // Your code here.
 }.onNoSuchMethod {
     // Your code here.
+}
+```
+### 状态监听
+在使用 `XposedHelper` 的童鞋往往会在 Hook 后打印 `UnHook` 的方法确定是否 Hook 成功。<br/><br/>
+在 `YukiHookAPI` 中，你可以用以下方法方便地重新实现这个功能。<br/><br/>
+首先我们可以监听 Hook 已经准备开始。
+- 示例如下
+```kotlin
+YourClass.hook {
+    // Your code here.
+}.onPrepareHook {
+    loggerD(msg = "$instanceClass hook start")
+}
+```
+然后，我们还可以对 Hook 的方法结果进行监听是否成功。
+- 示例如下
+```kotlin
+injectMember {
+    // Your code here.
+}.onHooked { member ->
+    loggerD(msg = "$member has hooked")
 }
 ```
 ### 扩展用法
