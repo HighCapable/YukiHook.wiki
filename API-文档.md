@@ -1,5 +1,5 @@
 # 文档介绍
-这里的文档将同步最新 API 版本的相关用法，请保持 `YuksdxcwefececefiHookAPI` 为最新版本以使用最新版本的功能。
+这里的文档将同步最新 API 版本的相关用法，请保持 `YukiHookAPI` 为最新版本以使用最新版本的功能。
 ## 变更记录说明
 首个版本的功能将标记为 `v$version` `添加`；<br/><br/>
 后期新增加的功能将标记为 `v$version` `新增`；<br/><br/>
@@ -1290,6 +1290,38 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 `v1.0.1` `修改`<br/><br/>
 ~~`invokeAny`~~ 更名为 `call`<br/><br/>
 `v1.0.2` `移除`
+### field [method]
+```kotlin
+fun Any.field(initiate: FieldFinder.() -> Unit): FieldFinder.Result.Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+调用当前实例中的变量。
+### method [method]
+```kotlin
+fun Any.method(initiate: MethodFinder.() -> Unit): MethodFinder.Result.Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+调用当前实例中的方法。
+### construct [method]
+```kotlin
+fun <T> Class<*>.construct(vararg param: Any?, initiate: ConstructorFinder.() -> Unit): T?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+通过构造方法创建新实例，指定类型 `T`。
+### constructAny [method]
+```kotlin
+fun Class<*>.constructAny(vararg param: Any?, initiate: ConstructorFinder.() -> Unit): Any?
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+通过构造方法创建新实例，任意类型 `Any`。
 ### allMethods [method]
 ```kotlin
 fun Class<*>.allMethods(callback: (index: Int, method: Method) -> Unit)
