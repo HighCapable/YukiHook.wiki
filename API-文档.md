@@ -349,7 +349,7 @@ if("com.example.demo.DemoClass".hasClass) {
 fun findClass(name: String): HookClass
 ```
 ```kotlin
-fun findClass(vararg name: String): HookClass
+fun findClass(vararg name: String): VariousClass
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -426,6 +426,13 @@ Activity::class.java.hook {
 - 示例如下
 ```kotlin
 VariousClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2").hook {
+    // Your code here.
+}
+```
+或者直接使用可变字符串数组进行创建。
+- 示例如下
+```kotlin
+findClass("com.example.demo.DemoClass1", "com.example.demo.DemoClass2").hook {
     // Your code here.
 }
 ```
@@ -1846,7 +1853,7 @@ var paramCount: Int
 若参数个数小于零则忽略并使用 `param`。
 ### returnType [field]
 ```kotlin
-var returnType: Class<*>?
+var returnType: Any?
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1854,16 +1861,17 @@ var returnType: Class<*>?
 `Method` 返回值，可不填写返回值，默认模糊查找并取第一个匹配的 `Method`。
 ### modifiers [method]
 ```kotlin
-fun modifiers(initiate: ModifierRules.() -> Unit)
+fun modifiers(initiate: ModifierRules.() -> Unit): IndexTypeCondition
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Method` 筛选条件。<br/><br/>
-可不设置筛选条件，默认模糊查找并取第一个匹配的 `Method`。
+可不设置筛选条件，默认模糊查找并取第一个匹配的 `Method`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
 ### param [method]
 ```kotlin
-fun param(vararg paramType: Class<*>)
+fun param(vararg paramType: Any): IndexTypeCondition
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -1871,7 +1879,47 @@ fun param(vararg paramType: Class<*>)
 `Method` 参数。<br/><br/>
 如果同时使用了 `paramCount` 则 `paramTypes` 的数量必须与 `paramCount` 完全匹配。<br/><br/>
 ❗无参 `Method` 不要使用此方法。<br/><br/>
-❗有参 `Method` 必须使用此方法设定参数或使用 `paramCount` 指定个数。
+❗有参 `Method` 必须使用此方法设定参数或使用 `paramCount` 指定个数。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
+### order [method]
+```kotlin
+fun order(): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+顺序筛选字节码的下标。
+### name [method]
+```kotlin
+fun name(value: String): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 名称。<br/><br/>
+❗若不填写名称则必须存在一个其它条件，默认模糊查找并取第一个匹配的 `Method`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
+### paramCount [method]
+```kotlin
+fun paramCount(num: Int): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 参数个数。<br/><br/>
+你可以不使用 `param` 指定参数类型而是仅使用此方法指定参数个数。<br/><br/>
+若参数个数小于零则忽略并使用 `param`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
+### returnType [method]
+```kotlin
+fun returnType(value: Any): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Method` 返回值。<br/><br/>
+可不填写返回值，默认模糊查找并取第一个匹配的 `Method`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
 ### RemedyPlan [class]
 ```kotlin
 inner class RemedyPlan
@@ -2175,16 +2223,17 @@ var paramCount: Int
 若参数个数小于零则忽略并使用 `param`。
 ### modifiers [method]
 ```kotlin
-fun modifiers(initiate: ModifierRules.() -> Unit)
+fun modifiers(initiate: ModifierRules.() -> Unit): IndexTypeCondition
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Constructor` 筛选条件。<br/><br/>
-可不设置筛选条件，默认模糊查找并取第一个匹配的 `Constructor`。
+可不设置筛选条件，默认模糊查找并取第一个匹配的 `Constructor`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
 ### param [method]
 ```kotlin
-fun param(vararg paramType: Class<*>)
+fun param(vararg paramType: Any): IndexTypeCondition
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -2192,7 +2241,9 @@ fun param(vararg paramType: Class<*>)
 `Constructor` 参数。<br/><br/>
 如果同时使用了 `paramCount` 则 `paramTypes` 的数量必须与 `paramCount` 完全匹配。<br/><br/>
 ❗无参 `Constructor` 不要使用此方法。<br/><br/>
-❗有参 `Constructor` 必须使用此方法设定参数或使用 `paramCount` 指定个数。
+❗有参 `Constructor` 必须使用此方法设定参数或使用 `paramCount` 指定个数。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
+
 ### RemedyPlan [class]
 ```kotlin
 inner class RemedyPlan
@@ -2406,7 +2457,7 @@ var name: String
 ❗若不填写名称则必须存在一个其它条件。
 ### type [field]
 ```kotlin
-var type: Class<*>?
+var type: Any?
 ```
 <b>变更记录</b><br/><br/>
 `v1.0` `添加`<br/><br/>
@@ -2415,13 +2466,42 @@ var type: Class<*>?
 可不填写类型，默认模糊查找并取第一个匹配的 `Field`。
 ### modifiers [method]
 ```kotlin
-fun modifiers(initiate: ModifierRules.() -> Unit)
+fun modifiers(initiate: ModifierRules.() -> Unit): IndexTypeCondition
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.67` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 `Field` 筛选条件。<br/><br/>
-可不设置筛选条件，默认模糊查找并取第一个匹配的 `Field`。
+可不设置筛选条件，默认模糊查找并取第一个匹配的 `Field`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
+### order [method]
+```kotlin
+fun order(): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+顺序筛选字节码的下标。
+### name [method]
+```kotlin
+fun name(value: String): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 名称。<br/><br/>
+❗若不填写名称则必须存在一个其它条件，默认模糊查找并取第一个匹配的 `Field`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
+### type [method]
+```kotlin
+fun type(value: Any): IndexTypeCondition
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+`Field` 类型。<br/><br/>
+❗可不填写类型，默认模糊查找并取第一个匹配的 `Field`。<br/><br/>
+❗存在多个 `IndexTypeCondition` 时除了 `order` 只会生效最后一个。
 ### Result [class]
 ```kotlin
 inner class Result(internal val isNoSuch: Boolean, private val e: Throwable?)
@@ -2800,3 +2880,12 @@ class VariousClass(vararg var name: String)
 `v1.0` `添加`<br/><br/>
 <b>功能描述</b><br/><br/>
 这是一个不确定性 `Class` 类名装载器，通过 `name` 装载 `Class` 名称数组。
+### get
+```kotlin
+fun get(loader: ClassLoader? = null): Class<*>
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+获取匹配的实体类。<br/><br/>
+使用当前 `loader` 装载目标 `Class`。
