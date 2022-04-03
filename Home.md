@@ -169,7 +169,7 @@ findClass(name = "$packageName.TestClass").hook {
 ```kotlin
 injectMember {
     // Your code here.
-}.failures {
+}.result {
     // 处理 Hook 开始时的异常
     onHookingFailure {}
     // 处理 Hook 过程中的异常
