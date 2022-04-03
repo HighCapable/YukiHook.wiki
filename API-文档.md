@@ -1290,33 +1290,25 @@ fun Class<*>.constructor(initiate: ConstructorFinder.() -> Unit): ConstructorFin
 `v1.0.1` `修改`<br/><br/>
 ~~`invokeAny`~~ 更名为 `call`<br/><br/>
 `v1.0.2` `移除`
-### field [method]
+### current [method]
 ```kotlin
-fun Any.field(initiate: FieldFinder.() -> Unit): FieldFinder.Result.Instance
+fun Any.current(): CurrentClass
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
-调用当前实例中的变量。
-### method [method]
+获得当前实例的类操作对象。
+### buildOf [method]
 ```kotlin
-fun Any.method(initiate: MethodFinder.() -> Unit): MethodFinder.Result.Instance
-```
-<b>变更记录</b><br/><br/>
-`v1.0.7` `新增`<br/><br/>
-<b>功能描述</b><br/><br/>
-调用当前实例中的方法。
-### construct [method]
-```kotlin
-fun <T> Class<*>.construct(vararg param: Any?, initiate: ConstructorFinder.() -> Unit): T?
+fun <T> Class<*>.buildOf(vararg param: Any?, initiate: ConstructorFinder.() -> Unit): T?
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
 <b>功能描述</b><br/><br/>
 通过构造方法创建新实例，指定类型 `T`。
-### constructAny [method]
+### buildOfAny [method]
 ```kotlin
-fun Class<*>.constructAny(vararg param: Any?, initiate: ConstructorFinder.() -> Unit): Any?
+fun Class<*>.buildOfAny(vararg param: Any?, initiate: ConstructorFinder.() -> Unit): Any?
 ```
 <b>变更记录</b><br/><br/>
 `v1.0.7` `新增`<br/><br/>
@@ -2979,3 +2971,27 @@ fun get(loader: ClassLoader? = null): Class<*>
 <b>功能描述</b><br/><br/>
 获取匹配的实体类。<br/><br/>
 使用当前 `loader` 装载目标 `Class`。
+## CurrentClass [class]
+```kotlin
+class CurrentClass(private val instance: Class<*>, private val self: Any)
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+当前实例的类操作对象。
+### field [method]
+```kotlin
+fun field(initiate: FieldFinder.() -> Unit): FieldFinder.Result.Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+调用当前实例中的变量。
+### method [method]
+```kotlin
+fun method(initiate: MethodFinder.() -> Unit): MethodFinder.Result.Instance
+```
+<b>变更记录</b><br/><br/>
+`v1.0.7` `新增`<br/><br/>
+<b>功能描述</b><br/><br/>
+调用当前实例中的方法。
