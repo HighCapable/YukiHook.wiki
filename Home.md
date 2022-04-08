@@ -1,1 +1,1 @@
- c
+ 文档已迁移至 https://fankes.github.io/YukiHookAPI
