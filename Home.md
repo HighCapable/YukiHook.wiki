@@ -1,7 +1,7 @@
 # 说明
 由于 Wiki 功能十分有限，而且还会加载不出来。<br/><br/>
 文档正在重写中，预计近日发布。
-# 简介
+# 简介x
 `YukiHookAPI` 是一个使用 `Kotlin` 重构的 `Xposed` `API`。<br/><br/>
 `YukiHookAPI` 是一个 Hook API 框架，本身不提供任何 Hook 功能。
 # 用途
